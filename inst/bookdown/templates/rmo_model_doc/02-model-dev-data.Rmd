@@ -1,0 +1,96 @@
+# Model Development Data
+
+## Development Data Source(s)
+
+<!--
+List and describe all internal and external data sources used to extract fields or information for creating the model development dataset. 
+
+* For internal sources, if the data is not pulled directly from a system of records, provide the data mart (e.g., PAD) or data files, their location and, if applicable, the provider. If the immediate data source is a system of record, state so and provide the name and description.
+* If a data owner can be identified, provide the name, preferably a team or group’s name rather than individuals.  This should be the team or role responsible for the data integrity at the source.
+* For external data, explain the reason for using it, why it is considered to be reliable and representative.
+
+Describe whether the developer has direct access to the source or whether they need to rely on a third-party for access and provisioning.
+-->
+
+## Data Fields and Structure
+
+<!--
+List all the relevant data fields pulled from the source along with a clear and meaningful description.  Mnemonics, code variable names or other terms that are not readily understood by business partners do not qualify as a meaningful definition. 
+
+Include a data dictionary, if available, that provides field name, definition, formats, numerical value range or list of categorical labels, frequency of measurement (e.g., monthly, quarterly), units of measure, and any scaling (e.g., in $MM).
+
+Describe whether the data elements are point-in-time, static (e.g. set at origination) or dynamic, loan- or account-level, industry or market measures, etc.
+
+Specify the length of history available for each field.
+-->
+
+## Data Collection, Cleaning, and Exclusions
+
+<!--
+Describe in detail the data cleaning steps as applicable.  Those may include: 
+
+* Deduping, relabeling, or any preliminary data preparation step.
+* Missing values analysis and treatment (with justification) 
+* Extreme values or outlier analysis and treatment (with justification) 
+
+Provide a detailed description of all exclusions and impact (e.g., # observations, $ amount or other characteristics). 
+
+Describe the step-by-step process for merging data from various sources; include any controls such as reconciliation or verification, particularly when manual steps are involved.
+
+Include any insight or knowledge gained from SMEs that inform the assessment of data quality.
+-->
+
+## Data Aggregation and Transformations
+
+<!--
+Provide enough details to allow for replication on the steps to aggregate or pool data when applicable.
+
+List the various derived variables and their definition, as well as transformations applied to data fields including the mathematical formulas. If applicable, describe any data normalization or adjustments, with rationale. 
+
+Include a discussion of binning if applicable. 
+-->
+
+## Exploratory Analysis
+
+<!--
+Provide a detailed description of the data exploration process, the objectives, outcomes, and interpretation or conclusions derived from it. 
+
+Some possible examples include analyzing the portfolio composition, product distribution, credit characteristics or geographic concentration, among others.
+
+Include any input or insight provided by SMEs or other model stakeholders to inform the analysis results.
+-->
+
+## Target (or Dependent) Variable(s)
+
+<!--
+Provide the final dependent variable(s) definition, mathematical derivation if applicable, as well as descriptive statistics (mean, percentiles, min, max, etc.), trends, or another relevant way (charts, tables, etc.) to describe the dependent variable.
+
+Specify any constraints or limitations that may affect the modeling approach (e.g., lack of sufficient history or number of observations, very high volatility which may require treatment such as smoothing, etc.).
+
+Provide a description and the outcome of relevant statistical as well as qualitative analysis of the dependent variable, as applicable, such as stationarity, seasonal patterns, outliers or any observed anomalies.
+
+Provide a discussion about the frequency of observations (e.g., monthly or quarterly) and whether it aligns with the model output requirements or whether there are other considerations that will impact the modeling decision.
+
+Include any insights from SMEs or other business partners that helped interpret or answer specific questions raised during the analysis.
+-->
+
+## Sampling, Weighting, and Partioning
+
+<!--
+If applicable, describe the sampling and weighting approach used in creating the development dataset, rationale for choosing, as well as any assumptions and/or limitations.
+Discuss alternate sampling or weighting methods when relevant, and why they were not chosen.
+
+When applicable, include a detailed description of any partitioning into estimation and testing datasets (e.g. in-sample/out-of-sample datasets, or calibration/holdout datasets).
+-->
+
+## Development Data Assumptions, Risks, and Limitations
+
+<!--
+Provide an assessment of the data quality and sufficiency presented to the peer review group. Reference Peer Review 1 materials in appendix.
+
+List all development data assumptions, risks, limitations and any mitigation when applicable.
+
+Reference the location of the code for replicating the data steps above.
+
+Specify the data retention policy or practice to be followed.
+-->

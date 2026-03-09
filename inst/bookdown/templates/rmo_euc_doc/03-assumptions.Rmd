@@ -1,0 +1,20 @@
+# Assumptions
+
+```{r assumption-meta}
+# set to TRUE if EUC utilizes assumptions; FALSE if not. do not change text below
+assumptions <- TRUE
+
+if(assumptions){
+	assumption_txt <- "This EUC utilizes assumptions as outlined in Table \\@ref(tab:assumptions)."
+} else {
+	assumption_txt <- "This EUC does not utilize assumptions."
+}
+
+```
+
+`r assumption_txt`
+
+```{r assumptions}
+## EDIT `tables/assumptions.csv` TO UPDATE THE FOLLOWING TABLE ##
+<<assumptions>>
+```

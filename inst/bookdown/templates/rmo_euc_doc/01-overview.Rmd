@@ -1,0 +1,45 @@
+<!--
+NOTE: all text in these blocks is for guidance only.
+These comments will not show up in the rendered version of the document.
+-->
+
+## Description and Business Purpose
+
+<!--
+Provide a description of the tool and its intended business purpose:  
+
+* Include the business area where the tool will be used
+* Establish a narrative around the overall use of the tool
+* Good rule of thumb – “Who, What, When, Where, How, and Why” regarding tool purpose
+
+Good Example:
+
+The Widget Calculator is an excel-driven forecasting tool that estimates a revenue forecast over a 15-day period.  The tool is used to forecast Widget sales revenue which feeds into line 19-A of the Enterprise Income Statement.  The tool was developed to comply with Federal Regulation 1900-01 which specifies that Widget Revenue must be calculated over 15-day periods every quarter.
+-->
+
+## Operational Overview
+
+<!--
+Summarize how the tool operates:
+
+* Include high-level steps of how data is fed into the tool
+* Identify the type and use of output created (high level description only)
+* Identify manual steps in the process
+* Briefly discuss additional user adjustments or inputs
+* How the tool is formatted (e.g. color coded tabs, color coded cells or information on first tab, change log on second tab)
+
+Good Example:
+
+The Widget Calculator is implemented in Excel.  The tool inputs are obtained from the XLDB Database which are then subsequently cleaned and transformed and pasted into the Excel implementation file.  The calculations are performed in the Excel file which are then copied and pasted into a PowerPoint deck which is shared in the Execute Deck and presented to the Execute Widget Committee once a quarter.  The tool’s outputs are reviewed by the Owner and Developer in conjunction with Subject Matter Experts (SMEs) and adjustments are made based on a combination of factors including the external business environment and current macroeconomic conditions.
+-->
+
+## Roles and Responsibilities
+
+<!--
+List all individuals involved with the tool. Provide any details related to these owners as necessary under the table or within the table. Create additional rows if necessary.
+-->
+
+```{r roles}
+## EDIT `tables/roles.csv` TO UPDATE THE FOLLOWING TABLE ##
+<<roles>>
+```

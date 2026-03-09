@@ -1,0 +1,42 @@
+# Outputs and Overrides
+
+## Outputs
+
+<!--
+Describe all relevant EUC outputs:
+
+* Describe all outputs produced by the tool 
+* If a tool produces multiple outputs, or if outputs are used in multiple ways, outline each situation  
+
+Good Example:  
+
+The final output for this tool is as follows:
+
+* Widget revenue forecast is calculated as a dollar amount and is used as a line item on the Widget Committee Weekly Reporting Deck.  If adjustments are made to the forecast, commentary is provided in the deck.  
+* The transformed daily sales data produces a sales rate which is also used as a parameter in the Widget Loan Model (MOD9999) identified in the previous section.
+-->
+
+## Overrides
+
+<!--
+Overrides are defined adjustments to tool inputs (outside of any necessary transformation) or resulting outputs. 
+-->
+
+```{r override-meta}
+# set to TRUE if EUC has any overrides; FALSE if not. do not change text below
+overrides <- TRUE
+
+if(overrides){
+	override_txt <- "There are overrides for this tool as outlined in Table \\@ref(tab:overrides)."
+} else {
+	override_txt <- "There are no overrides for this tool."
+}
+
+```
+
+`r override_txt`
+
+```{r overrides}
+## EDIT `tables/overrides.csv` TO UPDATE THE FOLLOWING TABLE ##
+<<overrides>>
+```

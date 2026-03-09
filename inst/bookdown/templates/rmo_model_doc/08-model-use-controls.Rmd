@@ -1,0 +1,45 @@
+# Model Use Controls
+
+## Model Execution Process
+
+<!--
+Describe the end-to-end process for model execution, from input sourcing through output reporting or loading into a downstream model or application.
+
+If applicable, include an execution procedure or manual.  List the parties responsible for steps in the model execution process and their roles.
+-->
+
+## Model Execution Assumptions, Risks, and Limitations
+
+<!--
+Describe all assumptions associated with model execution, as well as relevant risks and limitations.  Examples may include adequate training, key person risks, technology-related risks, among others.
+
+Implementation/production input assumptions, risks and limitations are described in Section 7.2.
+-->
+
+## Model Execution Controls
+
+<!--
+Specify which steps are manual versus automated and discuss controls in place to mitigate execution error.
+
+Provide all other execution controls in place.
+-->
+
+## Production Model Adjustments and Controls
+
+<!--
+Describe whether the model execution process requires user adjustments, the rationale for the adjustments, and the allowable ranges. Provide justification for the established allowable ranges.
+
+Explain the process for monitoring the user adjustments and their impact on model output. Reference the OGM plan if applicable.
+
+Explain the controls in place to ensure that user adjustments remain within those ranges.
+-->
+
+## Model Overlays Governance and Controls
+
+<!--
+For overlays defined during model development and/or implementation, describe the overlay purpose, need, how it is applied, and the allowed ranges.
+
+If applicable, describe how model overlays or overrides are governed, approved and monitored.
+
+Alternatively, reference any policies or procedures that describe the overlay/override governance process.
+-->

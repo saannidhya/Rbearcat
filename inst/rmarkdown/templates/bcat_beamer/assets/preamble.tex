@@ -1,0 +1,35 @@
+% additional packages needed
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{subfig}
+\usepackage{tabularx}
+
+\makeatletter
+   \def\tagform@#1{\maketag@@@{[#1]\@@italiccorr}}
+\makeatother
+
+% define colors
+\definecolor{UCred}{HTML}{E00122}
+\definecolor{linkcolor}{HTML}{007BFF}
+
+%------------------------------------------------------------------------------
+
+\defbeamertemplate*{footline}{shadow theme}
+{%
+  \leavevmode%
+  \hbox{\begin{beamercolorbox}[wd=.5\paperwidth,ht=2.5ex,dp=1.125ex,leftskip=.3cm plus1fil,rightskip=.3cm]{author in head/foot}%
+    \usebeamerfont{author in head/foot}\insertframenumber\,/\,\inserttotalframenumber\hfill\insertshortauthor
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.5ex,dp=1.125ex,leftskip=.3cm,rightskip=.3cm plus1fil]{title in head/foot}%
+    \usebeamerfont{title in head/foot}\insertshorttitle%
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+
+\usecolortheme[named=UCred]{structure}
+
+
+

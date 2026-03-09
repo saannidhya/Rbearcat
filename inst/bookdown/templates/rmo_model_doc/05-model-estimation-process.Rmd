@@ -1,0 +1,53 @@
+# Model Estimation Process
+
+## Model Estimation Method
+
+<!--
+Describe the suitability of the model estimation approach in the context of the data type and the modeling methodology (e.g., OLS estimation for linear regression, fixed-effects model for panel data, or MLE using logit link function for logistic regression).
+
+Provide a mathematical description of the estimation process.
+
+Include a list of the potential combinations of dependent and independent variables to consider.
+
+Specify the criteria for reducing the number of candidate models.
+
+Present a reduced list of candidate models (preferably up to 4 maximum) based on the criteria listed above. 
+-->
+
+## Final Model Selection
+
+<!--
+Specify the criteria for final model selection. Those may include both statistical measures as well as qualitative assessment.  Explain how they were applied to rank the candidate models.
+
+Present the specifications and tests of significance for each of the candidate models in the reduced list.  Discuss their relative strengths and weaknesses.
+
+Assess the candidate models based on the selection criteria and select a final model for recommendation to the peer review group.  Describe the step-by-step process that led from the initial candidate models to a final selection.
+
+Provide an overview of the feedback from the peer review and any follow-up analysis.  Explain the role of business intuition for justifying the final model choice, particularly in cases where tests of significance do not meet commonly-used p-value thresholds. 
+
+Present the final model specification in detail, including the dependent variable and independent variables, and the model interpretability taking into account the various transformations, parameter estimates and signs.
+
+If feasible, discuss the relative importance of the independent variables in the final model.
+
+Reference the code and the peer review materials included in an appendix, and ensure that a third-party can replicate the final model selection process with the details in this section as well as the appendix materials.
+-->
+
+## Final Model - Estimation Methodology Assumption Testing
+
+<!--
+Present empirical evidence that the final model reasonably meets the assumptions related to the chosen estimation approach (e.g. OLS assumptions).
+
+For each test, provide the test objective, results, and clear interpretations and conclusions.  Those may include tests for linearity, independence of errors, stationarity, etc.
+
+If a test is not performed or results suggest the assumption is not met, provide sound justification and address whether that introduces any risk that is not accounted for. Explain if there are compensating factors and why.
+-->
+
+## Final Model - Goodness-of-Fit Testing
+
+<!--
+Provide measures of the final model’s goodness-of-fit, which may vary by model type.  Examples may include adjusted-R2, AIC/BIC, K-S, Gini, ROC, etc.
+
+Explain why these measures are acceptable for the chosen model and whether any thresholds were applied in the model selection.  Contrast the final model with other candidate models and explain any trade-offs in the selection process related to these measures.
+
+If this testing is not applicable, explain why (e.g., a non-statistically-derived model).
+-->

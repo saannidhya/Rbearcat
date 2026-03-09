@@ -1,0 +1,4 @@
+name: bcat_xaringan
+description: >
+   Basic template for xaringan presentations for use by UC community.
+create_dir: TRUE

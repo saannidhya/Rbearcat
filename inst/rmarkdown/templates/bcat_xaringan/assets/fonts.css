@@ -1,0 +1,40 @@
+/* header styles */
+
+body {
+  font-family: 'Graphik Regular', Arial;
+  color: #777877;
+}
+
+h1 {
+  font-family: 'Graphik Light', Arial;
+  color: #000000;
+  font-weight: 300;
+}
+
+h2 {
+  font-family: 'Graphik Light', Arial;
+  color: #000000;
+}
+
+h3 {
+  font-family: 'Graphik Regular', Arial;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+h4, h5, h6 {
+  font-family: 'Graphik Medium', Arial;
+  font-weight: 400;
+  color: #000000;
+}
+
+.remark-code,
+.remark-inline-code{
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+}
+
+@media print {
+  body {
+    font-family: 'Sen', sans-serif;
+    font-weight: 400;
+}

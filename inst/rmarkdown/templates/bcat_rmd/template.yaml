@@ -1,0 +1,4 @@
+name: bcat_rmd
+description: >
+  Basic template for Rmarkdown reports for use by UC community members
+create_dir: TRUE

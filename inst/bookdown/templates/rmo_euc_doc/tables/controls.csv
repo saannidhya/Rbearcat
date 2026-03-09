@@ -1,0 +1,4 @@
+Ref,Control Type,Description
+1,Input,Input data is reconciled to the original source and/or verified by a qualified reviewer with evidence.
+2,Output,Output results reviewed by the preparer and a qualified reviewer for reasonableness before being used in production and evidence exists.
+3,Access,Decision tools should reside on restricted network drives, folders, or other bank approved storage locations with access available only to appropriate users.

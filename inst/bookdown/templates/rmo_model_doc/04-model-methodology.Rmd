@@ -1,0 +1,35 @@
+# Model Methodology
+
+## Relevant Theory or Research
+
+<!--
+Provide an overview of the modeling methodologies or theory that are relevant to the specific model objectives.
+
+Include industry practices when applicable, any research findings, prior models, benchmarking studies, etc.  
+
+When applicable, include mathematical descriptions.
+
+Refer to Section 10 for the bibliographical references. 
+-->
+
+## Assessment of Alternative Methodologies
+
+<!--
+Compare and contrast alternative approaches, including strengths and weaknesses.
+
+Present a sound case for the chosen methodology, including data availability and data type considerations, conceptual framework, trade-offs related to costs, complexity, interpretability, implementation, regulatory feedback, etc.
+
+Provide a summary of the advantages of the chosen methodology.
+
+Provide any other qualitative consideration, SME or expert opinion input or business-specific factors that support the conceptual soundness of the chosen approach.
+
+If there is no viable alternative methodology, explain.
+-->
+
+## Methodology Assumptions, Risks, and Limitations
+
+<!--
+List the assumptions related to the chosen methodology.
+
+Describe what risks and limitations derive from not meeting those assumptions or from any other weakness in the methodology.  Specify available mitigation steps as applicable.
+-->

@@ -1,0 +1,80 @@
+--- 
+params:
+  model_name: "Model Documentation Template"
+  model_number: "AA0000"
+  unit: "Corporate Treasury Model Development"
+  unit_abbrev: "CTMD"
+title: "`r params$model_name`"
+subtitle: "`r paste('Model ID', params$model_number)`"
+author: "`r params$unit`"
+date: "`r format(Sys.Date(), '%B %e, %Y')`"
+site: bookdown::bookdown_site
+documentclass: book
+bibliography: references.bib
+biblio-style: apalike
+link-citations: yes
+mainfont: Times New Roman
+fontsize: 12pt
+---
+
+```{r setup, echo=FALSE, message=FALSE, warning=FALSE}
+
+# check for uncommitted files
+Rctmd::util_git_check_uncommitted(here::here())
+
+# load packages
+library(Rctmd)
+library(tidyverse)
+library(lubridate)
+library(haven)
+library(stringr)
+library(here)
+library(knitr)
+library(janitor)
+library(scales)
+library(viridis)
+library(RColorBrewer)
+library(kableExtra)
+library(flextable)
+# include additional packages here (if needed)
+# library(DT)
+# library(ggrepel)
+
+# set default Rmd options
+Rctmd::util_setup_rmd()
+
+# set default CTMD geoms
+Rctmd::set_ctmd_geoms()
+
+# output type
+doc_type <- knitr::opts_knit$get('rmarkdown.pandoc.to')
+
+# read common chunks
+knitr::read_chunk(here::here("_common_chunks.R"))
+
+```
+
+```{r import-data}
+
+datasets <- Rctmd::util_import_data(location = here::here("data"),
+                                    extension = "sas7bdat",
+                                    import_function = haven::read_sas)
+
+tables <- Rctmd::util_import_data(location = here::here("tables"),
+                                  extension = "csv",
+                                  import_function = readr::read_csv)
+
+```
+
+\newpage
+```{r mod-version-control}
+## EDIT `tables/mod_version_control.csv` TO UPDATE THE FOLLOWING TABLE
+```
+
+\newpage
+```{r doc-version-control}
+## EDIT `tables/doc_version_control.csv` TO UPDATE THE FOLLOWING TABLE
+```
+
+# Executive Summary
+

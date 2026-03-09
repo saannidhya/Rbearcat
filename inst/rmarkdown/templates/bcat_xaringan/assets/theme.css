@@ -1,0 +1,308 @@
+/* source */
+/* https://github.com/rstudio-education/sharing-short-notice/blob/master/assets/css/my-theme.css */
+
+/* title slide */
+
+.title-slide {
+  background-image: url(images/title-slide.png);
+  background-size: cover;
+  background-color: #ffffff;
+}
+
+.title-slide h1 {
+  font-family: 'Graphik Light', Arial;
+  color: #E00122;
+  font-size: 3em;
+  word-wrap: break-word;
+  letter-spacing: 1pt;
+  font-weight: 300;
+  margin-bottom: -10px !important;
+}
+
+.title-slide h4 {
+  font-family: 'Graphik Medium', Arial;
+  font-weight: 400;
+  color: #E00122;
+  font-size: 1em;
+  text-transform: none;
+}
+
+.title-slide h5 {
+  font-family: 'Graphik Medium', Arial;
+  font-weight: 200;
+  color: #E00122;
+  text-shadow: none;
+  text-transform: uppercase;
+  margin-bottom: 0px !important;
+}
+
+.title-slide a {
+  color: #E00122;
+}
+
+/* title slide-2 */
+
+.title-slide-2 {
+  background-image: url(images/title-slide-2.png);
+  background-size: cover;
+  background-color: #ffffff;
+}
+
+.title-slide-2 h1 {
+  font-family: 'Graphik Light', Arial;
+  color: #ffffff;
+  font-size: 3em;
+  word-wrap: break-word;
+  letter-spacing: 1pt;
+  font-weight: 300;
+  margin-bottom: -10px !important;
+}
+
+.title-slide-2 h4 {
+  font-family: 'Graphik Medium', Arial;
+  font-weight: 400;
+  color: #ffffff;
+  font-size: 1em;
+  text-transform: none;
+}
+
+.title-slide-2 h5 {
+  font-family: 'Graphik Medium', Arial;
+  font-weight: 200;
+  color: #ffffff;
+  text-shadow: none;
+  text-transform: uppercase;
+  margin-bottom: 0px !important;
+}
+
+.title-slide-2 a {
+  color: #ffffff;
+}
+
+.remark-slide-content p, ul, ol, li {
+  font-size: 1.6rem;
+}
+
+.remark-slide-content {
+  background-color: #ffffff;
+}
+
+.remark-slide-content h1 {
+	margin-bottom: 0.5em !important;
+}
+
+.footnote {
+	bottom: 1em;
+	font-size: 75%;
+}
+
+img {
+	margin-bottom: 1.5rem;
+	overflow: hidden;
+	/*background: #fff;*/
+}
+
+/* code */
+/* https://github.com/rstudio/blogdown/blob/master/docs/02-hugo.Rmd */
+
+pre {
+  border: 1px solid #fff;
+  box-shadow: 0px 0px 4px #282a36;
+  padding: 0.25em;
+  background-color: #fff;
+  overflow-x: auto;
+  border-radius: 0px; /*undo rounded corners*/
+}
+
+pre code {
+  background: none;
+  font-size: 0.8rem;
+}
+
+.hljs {
+	background: #fff !important;
+}
+
+.display {
+  font-weight: 700;
+  color: #E7553C;
+}
+
+.title {
+  font-family: 'Karla', serif;
+  font-weight: 400;
+}
+
+/* link color */
+a, a > code {
+  color: #E7553C;
+}
+
+
+:any-link {
+    color: #E7553C;
+    text-decoration: underline;
+}
+
+
+/* mouse over link */
+a:hover, a:active, a:focus {
+    color: rgba(231,85,60,.8);
+    text-decoration: underline;
+}
+
+.remark-code {
+  color: #E7553C;
+  font-size: 1.25em;
+}
+
+.remark-inline-code {
+  color: #E7553C;
+  font-size: 1em;
+}
+
+.remark-code-line-highlighted {
+  background-color:  #bed3eca1;
+}
+
+/* darken up code and results */
+
+.hljs-solarized-light .hljs {
+  color: #2B3D43;
+}
+
+.inverse {
+  background-color: #2E1A47;
+  color: #FFFFFF;
+  text-shadow: none;
+}
+
+.inverse .remark-inline-code {
+  color: #8be9fd;
+}
+
+.inverse a {
+  color: #fff;
+}
+
+.inverse a:hover {
+  color: #bed3ec;
+}
+
+
+/* Two-column layout */
+.left-column {
+  color: #777;
+  width: 30%;
+  height: 92%;
+  float: left;
+  font-size: 18px;
+}
+
+.left-column h2:last-of-type, .left-column h3:last-child {
+  color: #000;
+}
+
+.left-column1 {
+  color: #777;
+  width: 34%;
+  height: 92%;
+  float: left;
+  font-size: 18px;
+}
+
+.right-column {
+  width: 67%;
+  float: right;
+  padding-top: 0em;
+}
+
+.right-column1 {
+  width: 63%;
+  float: right;
+  padding-top: 0em;
+}
+
+.pull-left {
+  float: left;
+  width: 47%;
+}
+.pull-right {
+  float: right;
+  width: 47%;
+}
+.pull-right ~ * {
+  clear: both;
+}
+
+img, video, iframe {
+  max-width: 100%;
+}
+blockquote {
+  border-left: solid 5px lightgray;
+  padding-left: 1em;
+}
+table {
+  margin: auto;
+  border-top: 1px solid #666;
+  border-bottom: 1px solid #666;
+}
+table thead th { border-bottom: 1px solid #ddd; }
+th, td { padding: 5px; }
+thead, tfoot, tr:nth-child(even) { background: #eee }
+
+@page { margin: 0; }
+
+/* Wider cols */
+
+.right-wide {
+  width: 60%;
+  float: right;
+  padding-top: 1em;
+}
+
+.left-narrow {
+  width: 40%;
+  float: left;
+  padding-top: 1em;
+}
+
+.left-wide {
+  width: 60%;
+  float: left;
+  padding-top: 1em;
+}
+
+.right-narrow {
+  width: 40%;
+  float: right;
+  padding-top: 1em;
+}
+
+/* footer */
+
+div.my-footer {
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    height: 20px;
+    width: 100%;
+}
+
+div.my-footer span {
+    font-size: 10pt;
+    color: #ffffff;
+    position: absolute;
+    left: 15px;
+    bottom: 2px;
+}
+
+a.footer-link {
+    position: absolute;
+    bottom: 5px;
+    right: 50px;
+    height: 40px;
+    width: 150px;
+    color: #E7553C;
+}
+

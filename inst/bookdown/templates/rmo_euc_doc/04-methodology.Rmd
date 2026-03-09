@@ -1,0 +1,60 @@
+# Methodology
+
+## Methodology Description
+
+<!--
+Provide a description of EUC methodology and development process:
+
+* Describe the sequence of calculations and data flow
+* Include key formulas 
+* Indicate if calculations are applied at aggregate or segmented level (as applicable)
+* Detail level should provide a new reader an understanding of what is going on 
+* Limitations/Weaknesses of the tool
+* Ties to regulatory requirements or pronouncements
+* Optional – include code, excel sheet, or a link in Appendix 
+
+Good example:
+
+* For month $t=0, 1, 2...N$, each loan has parameters `currentState`,  `nextState`, and `currentBalance`
+* Widget loans are assigned the states per period by an upstream model (model id : MOD12345)
+
+For transition from time $t$ to $t+1$, calculate roll rate per state transition from A to B as: 
+
+$$rollRate(A,B,t) = \frac{currentBalance (A,t)}{currentBalance(B,t+1)}$$
+
+For $t$ to $t+1$:
+
+$$r(A \rightarrow B)=currentBal(A)/currentBal(B)$$
+
+for all loans which transition from State A to State B over period of $t$ to $t+1$
+
+* Average roll rate for going from state A to B is calculated by averaging roll rates over last 60 months.
+* The above is calculated for each Widget segment:A, B, C, and D.
+
+Bad example (DO NOT DO THIS):
+
+* Simply writing: Average roll rate is calculated as average of roll rates over previous 60 months.
+
+In this case a lot of key information is lost. 
+-->
+
+## Upstream/Downstream EUCs
+
+```{r dependency-meta}
+# set to TRUE if EUC has upstream OR downstream EUCs or models; FALSE if not. do not change text below
+dependencies <- TRUE
+
+if(dependencies){
+	dependency_txt <- "There are upstream and/or downstream EUCs or models for this tool as outlined in Table \\@ref(tab:dependencies)."
+} else {
+	dependency_txt <- "There are no upstream and/or downstream EUCs or models for this tool."
+}
+
+```
+
+`r dependency_txt`
+
+```{r dependencies}
+## EDIT `tables/assumptions.csv` TO UPDATE THE FOLLOWING TABLE ##
+<<dependencies>>
+```

@@ -1,0 +1,80 @@
+% additional packages needed
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{sectsty}
+\usepackage{xcolor}
+\usepackage{titling}
+\usepackage{fancyhdr}
+\usepackage[letterpaper,margin=1in,footskip=0.5in]{geometry}
+\usepackage{titlesec}
+\usepackage{amsmath}
+\usepackage{subfig}
+
+% define colors
+\definecolor{truistpurple}{HTML}{2E1A47}
+\definecolor{linkcolor}{HTML}{007BFF}
+
+% hyperlink colors
+\hypersetup{colorlinks, urlcolor=linkcolor, linkcolor=linkcolor, citecolor=linkcolor}
+
+% section header colors
+\sectionfont{\color{red}}
+\subsectionfont{\color{red}}
+\subsubsectionfont{\color{red}}
+
+\parindent 0in
+
+% add logo to title page
+\pretitle{%
+  \begin{center}
+  \LARGE
+  \includegraphics[width=6cm,height=9cm]{logo.png}
+
+  \vspace{0.75cm}
+}
+\posttitle{\end{center}}
+
+% turn on the style
+\pagestyle{fancy}
+% clear the header and footer
+\fancyhead{}
+\fancyfoot{}
+% remove header horizontal line
+\renewcommand{\headrulewidth}{0pt}
+% set the right side of the footer to be the page number
+\fancyfoot[R]{\thepage}
+% set the center of the footer to be the following
+\fancyfoot[C]{University of Cincinnati}
+
+% apply styling to chapter pages
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[R]{\thepage}
+  \fancyfoot[C]{University of Cincinnati}
+}
+
+% no blank pages between chapters
+\let\cleardoublepage\clearpage
+
+% chapter title margins and additional styling
+\titleformat{\chapter}[hang]{\normalfont\huge\bfseries\color{truistpurple}}{\thechapter.}{1em}{}
+\titlespacing*{\chapter}{0pt}{-32pt}{1cm}
+
+% add references to TOC
+% \usepackage[nottoc]{tocbibind}
+
+% update references title
+\renewcommand\bibname{References}
+
+% remove potentially weird spacing between paragraphs
+\raggedbottom
+
+% add line after level 5 (paragraph) headers
+\makeatletter
+\renewcommand\paragraph{%
+\@startsection{paragraph}{4}{0mm}%
+{-\baselineskip}%
+{.5\baselineskip}%
+{\normalfont\normalsize\bfseries}}
+\makeatother

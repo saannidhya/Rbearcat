@@ -1,0 +1,46 @@
+# EUC Testing
+
+## Test Description
+
+<!--
+The objective of this section is to answer "How are you comfortable with the tool?"  Describe activities performed to demonstrate reasonableness.  Perform at least one of the following test types:
+
+* Tool Review:
+  * Input/output review 
+  * Formula/reference check 
+  * Code review (as applicable) 
+  * Peer review 
+* Use Case Review – Test the tool under different use scenarios
+* Extreme/unexpected value testing
+* Replication in a different environment
+* Sensitivity Testing (as applicable) – Assumption sensitivities, methodology alterations
+* Backtesting (as applicable) – Actual vs forecast results
+
+Good Example:
+
+We tested the Widget Forecasting Tool as follows:
+
+* Excel formulas and cell references were reviewed for appropriateness
+* Historical use case scenarios using 2018 inputs/assumptions were analyzed for appropriateness
+
+Bad Example (DO NOT DO THIS):
+
+Widget forecast output is reviewed by SMEs.  Any errors in calculations are reported to the owner and are corrected by the developer.
+-->
+
+## Testing Results
+
+<!--
+Include testing results in this section:
+
+* Evidence the testing results – include graphs and tables as applicable 
+* Describe results and their conclusions and include correct references (i.e. reference testing results file location)
+
+Good Example:
+
+Excel formula reviewed uncovered minor formula errors that were corrected. Use case scenarios resulted in forecasts ranging between $10.4MM and $12.5MM, aligned with expectations.  Testing effort demonstrates the tool is operating as expected. Testing results located at `//GA016/Widgets/FINAL`.
+
+Bad Example (DO NOT DO THIS):
+
+Our testing results show that the calculator is performing as expected.  See Excel file for details.
+-->

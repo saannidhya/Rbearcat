@@ -1,0 +1,58 @@
+Package: Rbearcat
+Type: Package
+Title: UC R package for Econometrics & Data Science 
+Version: 0.1.0
+Authors@R: 
+    person(given = "Saani",
+           family = "Rawat",
+           role = c("aut", "cre"),
+           email = "rawatsa@mail.uc.edu")
+Description: This package contains R functions for
+    plotting and formatting used in Econometrics & Model Development. Additionally, it includes RMarkdown and bookdown templates
+    for documentation and reports.
+License: file LICENSE
+Encoding: UTF-8
+LazyData: true
+RoxygenNote: 7.1.1
+Imports: 
+    tibble,
+    knitr,
+    kableExtra,
+    magrittr,
+    flextable,
+    purrr,
+    officer,
+    colorspace,
+    ggplot2,
+    scales,
+    bookdown,
+    forcats,
+    dplyr,
+    lubridate,
+    stringr,
+    usethis,
+    janitor,
+    ssh,
+    askpass,
+    readr,
+    rmarkdown,
+    crayon,
+    rstudioapi,
+    xaringan,
+    ragg,
+    git2r,
+    gert
+Suggests: 
+    testthat (>= 2.1.0),
+    gapminder,
+    ggrepel,
+    gt,
+    reactable,
+    RColorBrewer,
+    fivethirtyeight,
+    gcookbook,
+    haven,
+    here,
+    tidyverse,
+    viridis
+VignetteBuilder: knitr

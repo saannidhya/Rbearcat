@@ -1,0 +1,18 @@
+# Component
+
+## Data Extraction
+
+### Inclusions and Exclusions
+
+## Data Exploration
+
+### Univariate Analysis
+
+### Outlier Detection
+
+### Missing Data Analyis
+
+### Variable Thresholds
+
+### Correlation Analysis
+

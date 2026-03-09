@@ -1,0 +1,4 @@
+name: bcat_beamer
+description: >
+   Basic template for beamer presentations for use by UC community.
+create_dir: TRUE
