@@ -1,36 +1,32 @@
 #' UC table formatting
 #'
-#' Format tables for output to final documentation.
+#' Format tables for output to final documentation. Automatically detects
+#' output format (HTML, PDF, Word, PPTX) and applies UC styling.
 #'
-#' @param df data frame
-#' @param header A character input for the table header
-#' @param footer A character input for the table footer
-#' @param caption A character input for the table caption
-#' @param header_bg_color background fill color for header. only applicable for HTML and Word output.
-#' @param header_txt_color text color for header. only applicable for HTML and Word output.
-#' @param striped turn zebra stripes on/off.
-#' @param full_width A \code{TRUE} or \code{FALSE} variable controlling whether HTML table should have full width.
-#' @param scale_down If \code{TRUE}, will scale LaTeX tables up or down to fit page.
-#' @param font_size Font size for table
-#' @param longtable Set to \code{TRUE} if PDF table spans multiple pages
-#' @param threeparttable T/F value for whether to use LaTeX package threeparttable for footnotes.
-#' Threeparttable will force the width of caption and footnotes be the width of the original table.
-#' It's useful when you have long paragraph of footnotes.
-#' @param col_names A character vector of column names to be used in the table.
-#' @param align Column alignment: a character vector consisting of 'l' (left),
-#' 'c' (center) and/or 'r' (right). By default or if align = NULL,
-#' numeric columns are right-aligned, and other columns are left-aligned.
-#' Set to \code{NULL} to remove header row.
-#' @param doc_type Manually set the document type during interactive use.
-#' Can be useful to preview different outputs types or debugging prior to rendering.
-#' @param ... Passes arguments to \code{knitr::kable}
+#' @param df Data frame to format.
+#' @param caption Character. Table caption.
+#' @param footer Character. Table footnote.
+#' @param header Character. Spanning header text above all columns.
+#' @param header_bg_color Background fill color for header. Default is UC Vivid Red.
+#' @param header_txt_color Text color for header. Default is white.
+#' @param align Character vector of column alignments: 'l' (left), 'c' (center), 'r' (right).
+#' @param font_size Numeric. Font size for table. Default is 12.
+#' @param striped Logical. Enable zebra striping? Default is TRUE.
+#' @param full_width Logical. Should HTML table be full width? Default is FALSE.
+#' @param scale_down Logical. Scale LaTeX table to fit page? Default is FALSE.
+#' @param longtable Logical. Use longtable for multi-page PDF tables? Default is FALSE.
+#' @param col_names Character vector of column names. Set to NULL to remove header row.
+#' @param threeparttable Logical. Use LaTeX threeparttable for footnotes? Default is FALSE.
+#' @param doc_type Manually set document type. Auto-detected if not specified.
+#' @param ... Additional arguments passed to \code{knitr::kable}.
+#' @return A formatted table object (kableExtra for HTML/PDF, flextable for Word/PPTX).
 #' @author Saani Rawat
+#' @family tables
 #' @export
 #'
 #' @examples
-#' bcat_fmt_style_table(iris[1:10,])
-#'
-
+#' bcat_fmt_style_table(iris[1:10, ])
+#' bcat_fmt_style_table(iris[1:5, ], caption = "Iris Sample", striped = TRUE)
 bcat_fmt_style_table <- function(df,
                                  caption = NULL,
                                  footer = NULL,
@@ -50,127 +46,110 @@ bcat_fmt_style_table <- function(df,
                                               "pdf",
                                               "docx",
                                               "pptx"),
-                                 ...){
+                                 ...) {
 
   doc_type <- match.arg(doc_type)
 
-  # set header if provided
-  if(!is.null(header)){
-
-    # number of columns
-    n <- ncol(df)
-
-    # set header name
-    head <- header
-
-    # create vector with colspan
-    myHeader <- c(head = n)
-
-    # set vector names
-    names(myHeader) <- c(head)
+  # Build spanning header if provided
+  myHeader <- NULL
+  if (!is.null(header)) {
+    myHeader <- stats::setNames(ncol(df), header)
   }
 
-  # default bootstrap options
+  if (doc_type %in% c("html") || knitr::is_html_output()) {
+    .style_table_html(df, caption, footer, myHeader, col_names,
+                      header_bg_color, header_txt_color,
+                      align, font_size, striped, full_width, ...)
+  } else if (doc_type %in% c("pdf") || knitr::is_latex_output()) {
+    .style_table_latex(df, caption, footer, myHeader, col_names,
+                       align, font_size, striped, scale_down,
+                       longtable, threeparttable, ...)
+  } else if (doc_type %in% c("docx", "pptx")) {
+    .style_table_word(df, header_bg_color, header_txt_color,
+                      font_size, striped)
+  }
+}
+
+# -- Internal format helpers --------------------------------------------------
+
+#' @noRd
+.style_table_html <- function(df, caption, footer, myHeader, col_names,
+                               header_bg_color, header_txt_color,
+                               align, font_size, striped, full_width, ...) {
   bootstrap_opts <- c("hover", "condensed")
+  if (striped) bootstrap_opts <- c(bootstrap_opts, "striped")
 
-  if (striped){
-    bootstrap_opts <- c(bootstrap_opts, "striped")
+  tbl <- knitr::kable(df, format = "html", caption = caption,
+                       align = align, col.names = col_names, ...) %>%
+    kableExtra::kable_styling(full_width = full_width,
+                              font_size = font_size,
+                              bootstrap_options = bootstrap_opts)
+
+  # Apply header styling
+  if (!is.null(col_names) && is.null(myHeader)) {
+    tbl <- kableExtra::row_spec(tbl, 0, bold = TRUE,
+                                background = header_bg_color,
+                                color = header_txt_color)
+  } else if (!is.null(myHeader)) {
+    tbl <- kableExtra::add_header_above(tbl, header = myHeader,
+                                        background = header_bg_color,
+                                        color = header_txt_color)
   }
 
-  # formatting for html tables or interactive use
-  if (knitr::is_html_output() | doc_type == "html" | is.null(doc_type)){
-
-    knitr::kable(df,
-                 format = "html",
-                 caption = caption,
-                 align = align,
-                 col.names = col_names,
-                 ...) %>%
-      kableExtra::kable_styling(full_width = full_width,
-                                font_size = font_size,
-                                bootstrap_options = bootstrap_opts
-      ) %>%
-      # header options
-      purrr::when(is.null(col_names) & is.null(header) ~ .,
-                  !is.null(col_names) & is.null(header) ~
-                    kableExtra::row_spec(.,
-                                         0,
-                                         bold = TRUE,
-                                         background = header_bg_color,
-                                         color = header_txt_color),
-                  ~ kableExtra::add_header_above(.,
-                                                 header = myHeader,
-                                                 background = header_bg_color,
-                                                 color = header_txt_color)
-      ) %>%
-      # footnote options
-      purrr::when(!is.null(footer)
-                  ~ kableExtra::footnote(.,
-                                         footer,
-                                         footnote_as_chunk = TRUE),
-                  ~ .)
-
-    # formatting for pdf tables
-  } else if (knitr::is_latex_output() | doc_type == "pdf"){
-
-    latex_opts <- c("HOLD_position", "repeat_header")
-
-    if(scale_down){
-
-      latex_opts <- c(latex_opts, "scale_down")
-    }
-
-    if(striped) {
-
-      latex_opts <- c(latex_opts, "striped")
-
-    }
-
-    knitr::kable(df,
-                 format = "latex",
-                 align = align,
-                 caption = caption,
-                 booktabs = TRUE,
-                 longtable = longtable,
-                 col.names = col_names,
-                 ...) %>%
-      kableExtra::kable_styling(latex_options = latex_opts,
-                                font_size = font_size) %>%
-      # header options
-      purrr::when(is.null(col_names) & is.null(header) ~ .,
-                  !is.null(col_names) & is.null(header) ~ .,
-                  ~ kableExtra::add_header_above(., header = myHeader)
-      ) %>%
-      # footnote options
-      purrr::when(!is.null(footer)
-                  ~ kableExtra::footnote(.,
-                                         footer,
-                                         footnote_as_chunk = TRUE,
-                                         threeparttable = threeparttable),
-                  ~ .)
-
-    # formatting for word tables
-  } else if(doc_type %in% c("docx", "pptx")){
-
-    flextable::flextable(df) %>%
-      flextable::color(color = header_txt_color, part = "header") %>%
-      flextable::bg(bg = header_bg_color, part = "header") %>%
-      flextable::font(fontname = "Times New Roman") %>%
-      flextable::fontsize(size = font_size) %>%
-      flextable::bold(part = "header") %>%
-      flextable::border_remove() %>%
-      flextable::hline_top(part = "header") %>%
-      flextable::hline(part="all",
-                       border = officer::fp_border(color="#d9d9d9")) %>%
-      flextable::autofit() %>%
-      # zebra striping options
-      purrr::when(striped == TRUE
-                  ~ flextable::theme_zebra(.,
-                                           odd_header = header_bg_color,
-                                           odd_body = "#F2F2F2",
-                                           even_header = header_bg_color),
-                  ~ .)
-
+  # Apply footnote
+  if (!is.null(footer)) {
+    tbl <- kableExtra::footnote(tbl, footer, footnote_as_chunk = TRUE)
   }
 
+  tbl
+}
+
+#' @noRd
+.style_table_latex <- function(df, caption, footer, myHeader, col_names,
+                                align, font_size, striped, scale_down,
+                                longtable, threeparttable, ...) {
+  latex_opts <- c("HOLD_position", "repeat_header")
+  if (scale_down) latex_opts <- c(latex_opts, "scale_down")
+  if (striped) latex_opts <- c(latex_opts, "striped")
+
+  tbl <- knitr::kable(df, format = "latex", align = align, caption = caption,
+                       booktabs = TRUE, longtable = longtable,
+                       col.names = col_names, ...) %>%
+    kableExtra::kable_styling(latex_options = latex_opts, font_size = font_size)
+
+  if (!is.null(myHeader)) {
+    tbl <- kableExtra::add_header_above(tbl, header = myHeader)
+  }
+
+  if (!is.null(footer)) {
+    tbl <- kableExtra::footnote(tbl, footer, footnote_as_chunk = TRUE,
+                                threeparttable = threeparttable)
+  }
+
+  tbl
+}
+
+#' @noRd
+.style_table_word <- function(df, header_bg_color, header_txt_color,
+                               font_size, striped) {
+  tbl <- flextable::flextable(df) %>%
+    flextable::color(color = header_txt_color, part = "header") %>%
+    flextable::bg(bg = header_bg_color, part = "header") %>%
+    flextable::font(fontname = "Times New Roman") %>%
+    flextable::fontsize(size = font_size) %>%
+    flextable::bold(part = "header") %>%
+    flextable::border_remove() %>%
+    flextable::hline_top(part = "header") %>%
+    flextable::hline(part = "all",
+                     border = officer::fp_border(color = "#d9d9d9")) %>%
+    flextable::autofit()
+
+  if (striped) {
+    tbl <- flextable::theme_zebra(tbl,
+                                  odd_header = header_bg_color,
+                                  odd_body = "#F2F2F2",
+                                  even_header = header_bg_color)
+  }
+
+  tbl
 }

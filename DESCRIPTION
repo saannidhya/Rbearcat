@@ -13,8 +13,8 @@ Description: This package contains R functions for
 License: file LICENSE
 Encoding: UTF-8
 LazyData: true
-RoxygenNote: 7.1.1
-Imports: 
+RoxygenNote: 7.3.2
+Imports:
     tibble,
     knitr,
     kableExtra,
@@ -41,8 +41,15 @@ Imports:
     xaringan,
     ragg,
     git2r,
-    gert
-Suggests: 
+    gert,
+    modelsummary,
+    broom,
+    patchwork,
+    lmtest,
+    data.table,
+    tools,
+    rlang
+Suggests:
     testthat (>= 2.1.0),
     gapminder,
     ggrepel,
@@ -54,5 +61,12 @@ Suggests:
     haven,
     here,
     tidyverse,
-    viridis
+    viridis,
+    fixest,
+    plm,
+    ivreg,
+    forecast,
+    xts,
+    zoo,
+    car
 VignetteBuilder: knitr
