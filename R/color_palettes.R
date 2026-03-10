@@ -37,23 +37,6 @@ palette_OkabeIto_black <- c("orange"         = "#E69F00",
 palette_OkabeIto_light <- colorspace::lighten(palette_OkabeIto, 0.50)
 names(palette_OkabeIto_light) <- names(palette_OkabeIto)
 
-#' Truist Color Palette
-#'
-#' Color palette based on Truist corporate color scheme. Contains three main purple colors, sky blue, and two grays.
-#' Note: To extract hex colors, convert palette using \code{as.vector}.
-#' @family palettes
-#' @rdname palette_truist
-#' @export
-
-palette_truist <- c("truist purple"     = "#2E1A47",
-                    "truist dusk"       = "#7C6992",
-                    "truist dawn"       = "#AFABC9",
-                    "truist sky blue"   = "#B0E0E2",
-                    "truist light gray" = "#D2D2D2",
-                    "truist mid gray"   = "#A8A8A8",
-                    "truist dark gray"  = "#787878"
-)
-
 #' UC Color Palette
 #'
 #' Official University of Cincinnati brand colors.

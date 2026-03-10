@@ -23,10 +23,8 @@ Note: To extract hex colors, convert palette using \code{as.vector}.
 \seealso{
 Other palettes: 
 \code{\link{palette_OkabeIto}},
-\code{\link{palette_truist}},
 \code{\link{scale_OkabeIto}()},
-\code{\link{scale_UC}()},
-\code{\link{scale_truist}()}
+\code{\link{scale_UC}()}
 }
 \concept{palettes}
 \keyword{datasets}

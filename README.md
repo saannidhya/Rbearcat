@@ -38,7 +38,7 @@ pipeline:
 | **Tables** | `bcat_reg_table`, `bcat_sum_table`, `bcat_cor_table` | Regression, summary statistics, and correlation tables |
 | **Formatters** | `bcat_fmt_*` (7 functions) | Dollar, percent, comma, p-value, date, and scientific notation |
 | **Themes** | `theme_UC*` (4 themes) | UC-branded ggplot2 themes with gridline variants |
-| **Color scales** | `scale_color_UC`, `scale_fill_UC`, etc. | UC, Okabe-Ito (colorblind-safe), and Truist palettes |
+| **Color scales** | `scale_color_UC`, `scale_fill_UC`, etc. | UC and Okabe-Ito (colorblind-safe) palettes |
 | **Templates** | R Markdown, Beamer, Xaringan, Bookdown, Quarto | Branded document, presentation, and book formats |
 | **Utilities** | `bcat_import_data`, `bcat_setup_rmd`, etc. | Data import, project setup, git helpers |
 
@@ -181,7 +181,6 @@ Available scale functions:
 | UC | `scale_color_UC()`, `scale_fill_UC()` |
 | Okabe-Ito | `scale_color_OkabeIto()`, `scale_fill_OkabeIto()` |
 | Okabe-Ito (light) | `scale_color_OkabeIto_light()`, `scale_fill_OkabeIto_light()` |
-| Truist | `scale_color_truist()`, `scale_fill_truist()` |
 
 ## Templates
 
