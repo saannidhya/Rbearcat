@@ -31,6 +31,7 @@
 #' @param x_refline Vector of x-values at which to draw vertical reference lines
 #' @param y_refline Vector of y-values at which to draw horizontal reference lines
 #' @author Saani Rawat
+#' @family plots
 #' @export
 #' @examples
 #' set.seed(1234)
@@ -71,6 +72,10 @@ bcat_plt_area <- function(df,
                           ncol = NULL,
                           x_refline = NULL,
                           y_refline = NULL){
+
+  # validation --------------------------------------------------------------
+
+  .validate_df(df)
 
   # prelims -----------------------------------------------------------------
 

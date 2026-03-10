@@ -3,8 +3,15 @@
 #' Sets default code chunk options and configures options for kable tables.
 #' Call at the start of Rmd file in "setup" chunk.
 #'
-#' @export
 #' @author Saani Rawat
+#' @family utilities
+#' @export
+#'
+#' @examples
+#' \dontrun{
+#' # Call in your Rmd setup chunk:
+#' bcat_setup_rmd()
+#' }
 bcat_setup_rmd <- function(){
 
   # use ragg_png for graphics

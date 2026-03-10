@@ -16,6 +16,7 @@
 #' ggplot(iris, aes(Sepal.Length, fill = Species)) +
 #'   geom_density(alpha = 0.7) + scale_fill_OkabeIto(order = c(1, 3, 5))
 #'
+#' @family palettes
 #' @export
 #' @usage NULL
 scale_OkabeIto <- function(aesthetics, use_black = FALSE, order = 1:8, darken = 0, alpha = NA, ...) {
@@ -110,6 +111,7 @@ scale_fill_OkabeIto_light <- function(aesthetics = "fill", ...) {
 #' ggplot(iris, aes(Sepal.Length, fill = Species)) +
 #'   geom_density(alpha = 0.7) + scale_fill_truist()
 #'
+#' @family palettes
 #' @export
 #' @usage NULL
 scale_truist <- function(aesthetics, order = 1:6, darken = 0, alpha = NA, ...) {

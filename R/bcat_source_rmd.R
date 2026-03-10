@@ -4,6 +4,7 @@
 #'
 #' @param rmd character. Rmd file from which to run all code chunks.
 #' @author Saani Rawat
+#' @family utilities
 #' @export
 #' @source https://stackoverflow.com/questions/10966109/how-to-source-r-markdown-file-like-sourcemyfile-r
 #'

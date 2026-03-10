@@ -7,15 +7,16 @@
 #' @param id_col ID column used identify observations
 #'
 #' @author Saani Rawat
+#' @family utilities
 #'
 #' @export
 #' @examples
-#' library(Rctmd)
+#' library(Rbearcat)
 #' library(tibble)
 #'
 #' lob_df <- tibble(lob = c("drl", "mla", "rac"),
-#'                  balance = util_fmt_dollar(c(11, 26, 7)),
-#'                  nco = util_fmt_dollar(c(80, 45, 800)))
+#'                  balance = bcat_fmt_dollar(c(11, 26, 7)),
+#'                  nco = bcat_fmt_dollar(c(80, 45, 800)))
 #'
 #' # extract metadata from each column and save to list
 #' lob_meta <- bcat_extract_metadata(lob_df, lob)

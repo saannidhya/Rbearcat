@@ -9,6 +9,7 @@
 #' @param negative_parens logical. display negative using parentheses?
 #' @param ... other arguments passed on to \link[scales]{label_dollar}
 #'
+#' @family formatting
 #' @export
 #'
 #' @examples
@@ -46,6 +47,7 @@ bcat_fmt_dollar <- function(x,
 #' @param scale A scaling factor: \code{x} will be multiplied by \code{scale} before formatting.
 #' @param ... other arguments passed to \link[scales]{label_percent}
 #'
+#' @family formatting
 #' @export
 #'
 #' @examples
@@ -82,6 +84,7 @@ bcat_fmt_percent <- function(x,
 #' @param scale A scaling factor: \code{x} will be multiplied by \code{scale} before formatting.
 #' @param ... other arguments passed to \link[scales]{label_comma}
 #'
+#' @family formatting
 #' @export
 #'
 #' @examples
@@ -111,6 +114,7 @@ bcat_fmt_comma <- function(x,
 #' @param scale A scaling factor: \code{x} will be multiplied by \code{scale} before formatting.
 #' @param ... other arguments passed to \link[scales]{label_scientific}
 #'
+#' @family formatting
 #' @export
 #'
 #' @examples
@@ -140,6 +144,7 @@ bcat_fmt_scientific <- function(x,
 #' @param format a date/time format string using standard POSIX specification
 #' @param ... other arguments passed to \link[base]{format}
 #'
+#' @family formatting
 #' @export
 #'
 #' @examples
@@ -171,6 +176,7 @@ bcat_fmt_date <- function(x,
 #' @param add_p logical. Add "p=" before the value?
 #' @param ... other arguments passed to \link[scales]{label_pvalue}
 #'
+#' @family formatting
 #' @export
 #'
 #' @examples

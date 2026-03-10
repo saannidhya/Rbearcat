@@ -4,6 +4,7 @@
 #' The variant \code{palette_OkabeIto} contains a gray color, while \code{palette_OkabeIto_black} contains black instead.
 #' \code{palette_OkabeIto_light} contains a lightened version of the \code{palette_OkabeIto} colors.
 #' Note: To extract hex colors, convert palette using \code{as.vector}.
+#' @family palettes
 #' @export
 #'
 palette_OkabeIto <- c("orange"         = "#E69F00",
@@ -39,6 +40,7 @@ names(palette_OkabeIto_light) <- names(palette_OkabeIto)
 #'
 #' Color palette based on Truist corporate color scheme. Contains three main purple colors, sky blue, and two grays.
 #' Note: To extract hex colors, convert palette using \code{as.vector}.
+#' @family palettes
 #' @rdname palette_truist
 #' @export
 
@@ -55,6 +57,7 @@ palette_truist <- c("truist purple"     = "#2E1A47",
 #'
 #' Color palette based on UC color scheme. Contains three main colors: Red, Black and White.
 #' Note: To extract hex colors, convert palette using \code{as.vector}.
+#' @family palettes
 #' @rdname palette_UC
 #' @export
 

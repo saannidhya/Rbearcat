@@ -13,6 +13,7 @@
 #' @param legend_hide If \code{TRUE}, hides legend in final plot.
 #' @param ... Additional arguments passed into \code{theme_UC}
 #' @author Saani Rawat
+#' @family themes
 #' @export
 #' @examples
 #'

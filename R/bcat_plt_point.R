@@ -44,6 +44,7 @@
 #' @param y_error_max Variable to use as maximum values for error bars around y at each value of x
 #' @param y_error_width Width of error bars
 #' @author Saani Rawat
+#' @family plots
 #' @export
 #'
 #' @examples
@@ -118,6 +119,10 @@ bcat_plt_point <- function(df,
                            y_error_min = NULL,
                            y_error_max = NULL,
                            y_error_width = 1){
+
+  # validation --------------------------------------------------------------
+
+  .validate_df(df)
 
   # prelims -----------------------------------------------------------------
 

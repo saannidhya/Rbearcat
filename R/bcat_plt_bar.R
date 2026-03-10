@@ -37,6 +37,7 @@
 #' (if \code{stat = "identity"}), or by other provided \code{stat}.
 #' Use if levels of \code{x} do not have a natural ordering.
 #' @author Saani Rawat
+#' @family plots
 #' @export
 #' @examples
 #' library(ggplot2)
@@ -120,6 +121,10 @@ bcat_plt_bar <- function(df,
                          y_refline = NULL,
                          coord_flip = FALSE,
                          order = FALSE){
+
+  # validation --------------------------------------------------------------
+
+  .validate_df(df)
 
   # prelims -----------------------------------------------------------------
 
