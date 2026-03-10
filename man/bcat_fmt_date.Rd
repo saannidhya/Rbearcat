@@ -22,3 +22,12 @@ date/time format.
 bcat_fmt_date(Sys.Date())
 bcat_fmt_date(c("2019-12-03", "2020-05-22"))
 }
+\seealso{
+Other formatting: 
+\code{\link{bcat_fmt_comma}()},
+\code{\link{bcat_fmt_dollar}()},
+\code{\link{bcat_fmt_percent}()},
+\code{\link{bcat_fmt_pvalue}()},
+\code{\link{bcat_fmt_scientific}()}
+}
+\concept{formatting}

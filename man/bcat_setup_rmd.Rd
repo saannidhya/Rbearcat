@@ -10,6 +10,20 @@ bcat_setup_rmd()
 Sets default code chunk options and configures options for kable tables.
 Call at the start of Rmd file in "setup" chunk.
 }
+\examples{
+\dontrun{
+# Call in your Rmd setup chunk:
+bcat_setup_rmd()
+}
+}
+\seealso{
+Other utilities: 
+\code{\link{bcat_extract_metadata}()},
+\code{\link{bcat_import_data}()},
+\code{\link{bcat_new_quarto}()},
+\code{\link{bcat_source_rmd}()}
+}
 \author{
 Saani Rawat
 }
+\concept{utilities}

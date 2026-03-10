@@ -27,3 +27,12 @@ to force decimal display of numbers with comma separators.
 bcat_fmt_comma(c(5000, 10000, 8000))
 bcat_fmt_comma(c(5000, 10000, 8000), scale = 10e-4, accuracy = 1, suffix = "K")
 }
+\seealso{
+Other formatting: 
+\code{\link{bcat_fmt_date}()},
+\code{\link{bcat_fmt_dollar}()},
+\code{\link{bcat_fmt_percent}()},
+\code{\link{bcat_fmt_pvalue}()},
+\code{\link{bcat_fmt_scientific}()}
+}
+\concept{formatting}

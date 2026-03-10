@@ -1,7 +1,7 @@
 Package: Rbearcat
 Type: Package
 Title: UC R package for Econometrics & Data Science 
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: 
     person(given = "Saani",
            family = "Rawat",
@@ -13,9 +13,8 @@ Description: This package contains R functions for
 License: file LICENSE
 Encoding: UTF-8
 LazyData: true
-RoxygenNote: 7.3.2
+RoxygenNote: 7.3.3
 Imports:
-    tibble,
     knitr,
     kableExtra,
     magrittr,
@@ -31,15 +30,9 @@ Imports:
     lubridate,
     stringr,
     usethis,
-    janitor,
-    ssh,
-    askpass,
     readr,
     rmarkdown,
-    crayon,
-    rstudioapi,
     xaringan,
-    ragg,
     git2r,
     gert,
     modelsummary,
@@ -51,6 +44,7 @@ Imports:
     rlang
 Suggests:
     testthat (>= 2.1.0),
+    tibble,
     gapminder,
     ggrepel,
     gt,
@@ -68,5 +62,11 @@ Suggests:
     forecast,
     xts,
     zoo,
-    car
+    car,
+    janitor,
+    ssh,
+    askpass,
+    crayon,
+    rstudioapi,
+    ragg
 VignetteBuilder: knitr

@@ -14,4 +14,12 @@ palette_truist
 Color palette based on Truist corporate color scheme. Contains three main purple colors, sky blue, and two grays.
 Note: To extract hex colors, convert palette using \code{as.vector}.
 }
+\seealso{
+Other palettes: 
+\code{\link{palette_OkabeIto}},
+\code{\link{palette_UC}},
+\code{\link{scale_OkabeIto}()},
+\code{\link{scale_truist}()}
+}
+\concept{palettes}
 \keyword{datasets}

@@ -101,6 +101,18 @@ bcat_plt_area(df = d, x = t, y = val, fill = var,
               legend_lab = NULL)
 
 }
+\seealso{
+Other plots: 
+\code{\link{bcat_plt_bar}()},
+\code{\link{bcat_plt_box}()},
+\code{\link{bcat_plt_coef}()},
+\code{\link{bcat_plt_diag}()},
+\code{\link{bcat_plt_hist}()},
+\code{\link{bcat_plt_line}()},
+\code{\link{bcat_plt_point}()},
+\code{\link{bcat_plt_ts}()}
+}
 \author{
 Saani Rawat
 }
+\concept{plots}

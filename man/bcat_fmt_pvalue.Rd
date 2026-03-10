@@ -28,3 +28,12 @@ bcat_fmt_pvalue(c(0.01, 0.05, 0.02))
 bcat_fmt_pvalue(c(0.000001, 0.999115, 0.022141))
 bcat_fmt_pvalue(c(0.000001, 0.999115, 0.022141), add_p = TRUE)
 }
+\seealso{
+Other formatting: 
+\code{\link{bcat_fmt_comma}()},
+\code{\link{bcat_fmt_date}()},
+\code{\link{bcat_fmt_dollar}()},
+\code{\link{bcat_fmt_percent}()},
+\code{\link{bcat_fmt_scientific}()}
+}
+\concept{formatting}

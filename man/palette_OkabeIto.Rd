@@ -26,4 +26,12 @@ The variant \code{palette_OkabeIto} contains a gray color, while \code{palette_O
 \code{palette_OkabeIto_light} contains a lightened version of the \code{palette_OkabeIto} colors.
 Note: To extract hex colors, convert palette using \code{as.vector}.
 }
+\seealso{
+Other palettes: 
+\code{\link{palette_UC}},
+\code{\link{palette_truist}},
+\code{\link{scale_OkabeIto}()},
+\code{\link{scale_truist}()}
+}
+\concept{palettes}
 \keyword{datasets}

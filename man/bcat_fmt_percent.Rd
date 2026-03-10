@@ -28,3 +28,12 @@ bcat_fmt_percent(c(0.0151321, 0.090115, 0.022141))
 bcat_fmt_percent(c(0.0151321, 0.090115, 0.022141), accuracy = 0.001)
 bcat_fmt_percent(c(1.31, 2.44, 3.0), scale = 1)
 }
+\seealso{
+Other formatting: 
+\code{\link{bcat_fmt_comma}()},
+\code{\link{bcat_fmt_date}()},
+\code{\link{bcat_fmt_dollar}()},
+\code{\link{bcat_fmt_pvalue}()},
+\code{\link{bcat_fmt_scientific}()}
+}
+\concept{formatting}

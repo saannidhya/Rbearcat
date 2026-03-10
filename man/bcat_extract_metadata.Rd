@@ -16,12 +16,12 @@ This utility function is useful for extracting column values that will be used f
 by saving metadata column values in a nested (named) list.
 }
 \examples{
-library(Rctmd)
+library(Rbearcat)
 library(tibble)
 
 lob_df <- tibble(lob = c("drl", "mla", "rac"),
-                 balance = util_fmt_dollar(c(11, 26, 7)),
-                 nco = util_fmt_dollar(c(80, 45, 800)))
+                 balance = bcat_fmt_dollar(c(11, 26, 7)),
+                 nco = bcat_fmt_dollar(c(80, 45, 800)))
 
 # extract metadata from each column and save to list
 lob_meta <- bcat_extract_metadata(lob_df, lob)
@@ -31,6 +31,14 @@ lob_meta$balance$mla
 lob_meta$nco$rac
 
 }
+\seealso{
+Other utilities: 
+\code{\link{bcat_import_data}()},
+\code{\link{bcat_new_quarto}()},
+\code{\link{bcat_setup_rmd}()},
+\code{\link{bcat_source_rmd}()}
+}
 \author{
 Saani Rawat
 }
+\concept{utilities}

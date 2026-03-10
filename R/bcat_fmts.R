@@ -6,7 +6,8 @@
 #' @param accuracy Number to round to. If NULL, the default, values will be rounded to the nearest integer
 #' @param scale A scaling factor: \code{x} will be multiplied by \code{scale} before formatting.
 #' @param largest_with_cents largest numeric value for which cents will be displayed
-#' @param negative_parens logical. display negative using parentheses?
+#' @param style_negative Character. How to display negative values:
+#'   \code{"hyphen"} (default) or \code{"parens"}.
 #' @param ... other arguments passed on to \link[scales]{label_dollar}
 #'
 #' @family formatting
@@ -16,20 +17,21 @@
 #'
 #' bcat_fmt_dollar(1:4)
 #' bcat_fmt_dollar(c(-20, -10, 10, 20))
-#' bcat_fmt_dollar(c(-20, -10, 10, 20), negative_parens = TRUE)
+#' bcat_fmt_dollar(c(-20, -10, 10, 20), style_negative = "parens")
 bcat_fmt_dollar <- function(x,
                             accuracy = NULL,
                             scale = 1,
                             largest_with_cents = 1e+05,
-                            negative_parens = FALSE,
+                            style_negative = c("hyphen", "parens"),
                             ...){
 
+  style_negative <- match.arg(style_negative)
 
   scales::label_dollar(
     accuracy = accuracy,
     scale = scale,
     largest_with_cents = largest_with_cents,
-    negative_parens = negative_parens,
+    style_negative = style_negative,
     ...
   )(x)
 

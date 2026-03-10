@@ -34,3 +34,11 @@ ggplot(iris, aes(Sepal.Length, fill = Species)) +
   geom_density(alpha = 0.7) + scale_fill_OkabeIto(order = c(1, 3, 5))
 
 }
+\seealso{
+Other palettes: 
+\code{\link{palette_OkabeIto}},
+\code{\link{palette_UC}},
+\code{\link{palette_truist}},
+\code{\link{scale_truist}()}
+}
+\concept{palettes}

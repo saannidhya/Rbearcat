@@ -24,3 +24,12 @@ vector to scientific notation.
 bcat_fmt_scientific(c(1:10)*10e5)
 
 }
+\seealso{
+Other formatting: 
+\code{\link{bcat_fmt_comma}()},
+\code{\link{bcat_fmt_date}()},
+\code{\link{bcat_fmt_dollar}()},
+\code{\link{bcat_fmt_percent}()},
+\code{\link{bcat_fmt_pvalue}()}
+}
+\concept{formatting}

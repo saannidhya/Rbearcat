@@ -136,6 +136,18 @@ bcat_plt_line(df = economics_long,
              ncol = 1)
 
 }
+\seealso{
+Other plots: 
+\code{\link{bcat_plt_area}()},
+\code{\link{bcat_plt_bar}()},
+\code{\link{bcat_plt_box}()},
+\code{\link{bcat_plt_coef}()},
+\code{\link{bcat_plt_diag}()},
+\code{\link{bcat_plt_hist}()},
+\code{\link{bcat_plt_point}()},
+\code{\link{bcat_plt_ts}()}
+}
 \author{
 Saani Rawat
 }
+\concept{plots}

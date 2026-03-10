@@ -6,8 +6,7 @@
 \usage{
 util_update_assets(
   location = getwd(),
-  template = c("bookdown", "ctmd_beamer", "ctmd_powerpoint", "ctmd_rmd",
-    "ctmd_xaringan"),
+  template = c("bookdown", "ctmd_beamer", "ctmd_powerpoint", "ctmd_rmd", "ctmd_xaringan"),
   overwrite = TRUE
 )
 }

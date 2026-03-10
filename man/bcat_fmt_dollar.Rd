@@ -9,7 +9,7 @@ bcat_fmt_dollar(
   accuracy = NULL,
   scale = 1,
   largest_with_cents = 1e+05,
-  negative_parens = FALSE,
+  style_negative = c("hyphen", "parens"),
   ...
 )
 }
@@ -22,7 +22,8 @@ bcat_fmt_dollar(
 
 \item{largest_with_cents}{largest numeric value for which cents will be displayed}
 
-\item{negative_parens}{logical. display negative using parentheses?}
+\item{style_negative}{Character. How to display negative values:
+\code{"hyphen"} (default) or \code{"parens"}.}
 
 \item{...}{other arguments passed on to \link[scales]{label_dollar}}
 }
@@ -33,5 +34,14 @@ A wrapper for \code{scales::label_dollar} to format a numeric vector to dollars 
 
 bcat_fmt_dollar(1:4)
 bcat_fmt_dollar(c(-20, -10, 10, 20))
-bcat_fmt_dollar(c(-20, -10, 10, 20), negative_parens = TRUE)
+bcat_fmt_dollar(c(-20, -10, 10, 20), style_negative = "parens")
 }
+\seealso{
+Other formatting: 
+\code{\link{bcat_fmt_comma}()},
+\code{\link{bcat_fmt_date}()},
+\code{\link{bcat_fmt_percent}()},
+\code{\link{bcat_fmt_pvalue}()},
+\code{\link{bcat_fmt_scientific}()}
+}
+\concept{formatting}

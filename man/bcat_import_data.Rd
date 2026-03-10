@@ -7,18 +7,41 @@
 bcat_import_data(location, extension, import_function, recursive = TRUE)
 }
 \arguments{
-\item{location}{character. location from which to import data.}
+\item{location}{Character. Directory from which to import data.}
 
-\item{extension}{character. file extension of data to import (without ".").}
+\item{extension}{Character. File extension to match (without ".").}
 
-\item{import_function}{function used to import data}
+\item{import_function}{Function used to read each file (e.g., \code{readr::read_csv}).}
 
-\item{recursive}{logical. whether or not to recursively search location
-subdirectories for data to import. default is \code{TRUE}.}
+\item{recursive}{Logical. Search subdirectories? Default is \code{TRUE}.}
+}
+\value{
+A named list of data frames. Names are derived from filenames (without extension).
+  Use \code{list2env(result, envir = .GlobalEnv)} to assign each to the global environment.
 }
 \description{
-Utility to import multiple data sets from a directory.
+Utility to import multiple data sets from a directory into a named list.
+}
+\examples{
+\dontrun{
+# Import all CSV files from a directory
+datasets <- bcat_import_data("data/", "csv", readr::read_csv)
+
+# Access individual datasets
+datasets$my_file
+
+# Optionally assign all to global environment
+list2env(datasets, envir = .GlobalEnv)
+}
+}
+\seealso{
+Other utilities: 
+\code{\link{bcat_extract_metadata}()},
+\code{\link{bcat_new_quarto}()},
+\code{\link{bcat_setup_rmd}()},
+\code{\link{bcat_source_rmd}()}
 }
 \author{
 Saani Rawat
 }
+\concept{utilities}

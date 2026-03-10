@@ -25,51 +25,56 @@ bcat_fmt_style_table(
 )
 }
 \arguments{
-\item{df}{data frame}
+\item{df}{Data frame to format.}
 
-\item{caption}{A character input for the table caption}
+\item{caption}{Character. Table caption.}
 
-\item{footer}{A character input for the table footer}
+\item{footer}{Character. Table footnote.}
 
-\item{header}{A character input for the table header}
+\item{header}{Character. Spanning header text above all columns.}
 
-\item{header_bg_color}{background fill color for header. only applicable for HTML and Word output.}
+\item{header_bg_color}{Background fill color for header. Default is UC Vivid Red.}
 
-\item{header_txt_color}{text color for header. only applicable for HTML and Word output.}
+\item{header_txt_color}{Text color for header. Default is white.}
 
-\item{align}{Column alignment: a character vector consisting of 'l' (left),
-'c' (center) and/or 'r' (right). By default or if align = NULL,
-numeric columns are right-aligned, and other columns are left-aligned.
-Set to \code{NULL} to remove header row.}
+\item{align}{Character vector of column alignments: 'l' (left), 'c' (center), 'r' (right).}
 
-\item{font_size}{Font size for table}
+\item{font_size}{Numeric. Font size for table. Default is 12.}
 
-\item{striped}{turn zebra stripes on/off.}
+\item{striped}{Logical. Enable zebra striping? Default is TRUE.}
 
-\item{full_width}{A \code{TRUE} or \code{FALSE} variable controlling whether HTML table should have full width.}
+\item{full_width}{Logical. Should HTML table be full width? Default is FALSE.}
 
-\item{scale_down}{If \code{TRUE}, will scale LaTeX tables up or down to fit page.}
+\item{scale_down}{Logical. Scale LaTeX table to fit page? Default is FALSE.}
 
-\item{longtable}{Set to \code{TRUE} if PDF table spans multiple pages}
+\item{longtable}{Logical. Use longtable for multi-page PDF tables? Default is FALSE.}
 
-\item{col_names}{A character vector of column names to be used in the table.}
+\item{col_names}{Character vector of column names. Set to NULL to remove header row.}
 
-\item{threeparttable}{T/F value for whether to use LaTeX package threeparttable for footnotes.
-Threeparttable will force the width of caption and footnotes be the width of the original table.
-It's useful when you have long paragraph of footnotes.}
+\item{threeparttable}{Logical. Use LaTeX threeparttable for footnotes? Default is FALSE.}
 
-\item{doc_type}{Manually set the document type during interactive use.
-Can be useful to preview different outputs types or debugging prior to rendering.}
+\item{doc_type}{Manually set document type. Auto-detected if not specified.}
 
-\item{...}{Passes arguments to \code{knitr::kable}}
+\item{...}{Additional arguments passed to \code{knitr::kable}.}
+}
+\value{
+A formatted table object (kableExtra for HTML/PDF, flextable for Word/PPTX).
 }
 \description{
-Format tables for output to final documentation.
+Format tables for output to final documentation. Automatically detects
+output format (HTML, PDF, Word, PPTX) and applies UC styling.
 }
 \examples{
-bcat_fmt_style_table(iris[1:10,])
-
+bcat_fmt_style_table(iris[1:10, ])
+bcat_fmt_style_table(iris[1:5, ], caption = "Iris Sample", striped = TRUE)
+}
+\seealso{
+Other tables: 
+\code{\link{bcat_cor_table}()},
+\code{\link{bcat_reg_table}()},
+\code{\link{bcat_sum_table}()}
 }
 \author{
 Saani Rawat
 }
+\concept{tables}
