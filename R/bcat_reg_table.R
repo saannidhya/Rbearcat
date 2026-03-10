@@ -56,6 +56,7 @@ bcat_reg_table <- function(models,
   if (!is.list(models) || inherits(models, "lm") || inherits(models, "glm")) {
     models <- list(models)
   }
+  models <- .normalize_model_list_names(models)
 
   # Determine output format
   if (is.null(doc_type)) doc_type <- .detect_doc_type()
@@ -89,6 +90,8 @@ bcat_reg_table <- function(models,
   # Apply UC styling
   if (output_format == "kableExtra") {
     if (doc_type %in% c("html")) {
+      tbl <- .sanitize_modelsummary_html_headers(tbl)
+
       bootstrap_opts <- c("hover", "condensed")
       if (striped) bootstrap_opts <- c(bootstrap_opts, "striped")
 
@@ -152,4 +155,49 @@ bcat_reg_table <- function(models,
   x <- gsub("[_.]", " ", x)
   x <- tools::toTitleCase(x)
   x
+}
+
+#' Ensure model lists have stable display names
+#' @noRd
+.normalize_model_list_names <- function(models) {
+  model_names <- names(models)
+
+  if (is.null(model_names)) {
+    model_names <- rep("", length(models))
+  }
+
+  blank_names <- !nzchar(trimws(model_names))
+  if (any(blank_names)) {
+    default_names <- paste("Model", seq_along(models))
+    model_names[blank_names] <- default_names[blank_names]
+    names(models) <- model_names
+  }
+
+  models
+}
+
+#' Remove escaped non-breaking spaces injected into HTML model headers
+#' @noRd
+.sanitize_modelsummary_html_headers <- function(tbl) {
+  nbsp_tokens <- c("&amp;nbsp;", "&nbsp;", "\u00a0")
+
+  for (token in nbsp_tokens) {
+    tbl <- gsub(token, "", tbl, fixed = TRUE)
+  }
+
+  backend <- attr(tbl, "backend", exact = TRUE)
+  if (!is.null(backend)) {
+    backend_names <- names(backend)
+
+    if (!is.null(backend_names)) {
+      for (token in nbsp_tokens) {
+        backend_names <- gsub(token, "", backend_names, fixed = TRUE)
+      }
+
+      names(backend) <- backend_names
+      attr(tbl, "backend") <- backend
+    }
+  }
+
+  tbl
 }

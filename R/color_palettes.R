@@ -1,6 +1,7 @@
 #' Color palette proposed by Okabe and Ito & UC
 #'
-#' Two color palettes taken from the article "Color Universal Design" by Okabe and Ito, \url{http://jfly.iam.u-tokyo.ac.jp/color/}.
+#' Two color palettes taken from the article "Color Universal Design" by
+#' Okabe and Ito.
 #' The variant \code{palette_OkabeIto} contains a gray color, while \code{palette_OkabeIto_black} contains black instead.
 #' \code{palette_OkabeIto_light} contains a lightened version of the \code{palette_OkabeIto} colors.
 #' Note: To extract hex colors, convert palette using \code{as.vector}.

@@ -82,7 +82,7 @@
   if (requireNamespace("systemfonts", quietly = TRUE)) {
     available <- unique(tolower(stats::na.omit(systemfonts::system_fonts()$family)))
 
-    for (candidate in head(candidates, -1)) {
+    for (candidate in utils::head(candidates, -1)) {
       if (tolower(candidate) %in% available) {
         return(candidate)
       }

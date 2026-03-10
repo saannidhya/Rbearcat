@@ -1,18 +1,21 @@
 Package: Rbearcat
 Type: Package
-Title: UC R package for Econometrics & Data Science 
+Title: UC R Package for Econometrics and Data Science
 Version: 0.2.0
 Authors@R: 
     person(given = "Saannidhya",
            family = "Rawat",
            role = c("aut", "cre"),
            email = "rawatsa@mail.uc.edu")
-Description: This package contains R functions for
-    plotting and formatting used in Econometrics & Model Development. Additionally, it includes RMarkdown and bookdown templates
-    for documentation and reports.
-License: file LICENSE
+Description: Provides plotting helpers, table-formatting utilities, and
+    report templates for econometrics, model development, and applied data
+    analysis. Includes University of Cincinnati branded themes for
+    'ggplot2', 'modelsummary', 'flextable', 'rmarkdown', 'bookdown', and
+    'quarto'.
+License: MIT + file LICENSE
+URL: https://github.com/saannidhya/Rbearcat
+BugReports: https://github.com/saannidhya/Rbearcat/issues
 Encoding: UTF-8
-LazyData: true
 RoxygenNote: 7.3.3
 Imports:
     knitr,
@@ -68,5 +71,6 @@ Suggests:
     askpass,
     crayon,
     rstudioapi,
-    ragg
+    ragg,
+    systemfonts
 VignetteBuilder: knitr
