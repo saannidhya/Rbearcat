@@ -19,3 +19,4 @@
 ^CRAN-SUBMISSION$
 ^.*\.Rcheck$
 ^.*\.tar\.gz$
+^README\.md$
