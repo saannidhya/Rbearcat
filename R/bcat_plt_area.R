@@ -30,7 +30,7 @@
 #' @param ncol Number of facet columns
 #' @param x_refline Vector of x-values at which to draw vertical reference lines
 #' @param y_refline Vector of y-values at which to draw horizontal reference lines
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family plots
 #' @export
 #' @examples
@@ -66,7 +66,7 @@ bcat_plt_area <- function(df,
                           legend_hide = FALSE,
                           x_scale = NULL,
                           y_scale = NULL,
-                          fill_scale = Rbearcat::scale_fill_OkabeIto(),
+                          fill_scale = Rbearcat::scale_fill_UC(),
                           facet_scale = c("fixed", "free_y", "free_x", "free"),
                           nrow = NULL,
                           ncol = NULL,

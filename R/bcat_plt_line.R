@@ -37,7 +37,7 @@
 #' @param y_error_min Variable to use as minimum values for error bars around y at each value of x
 #' @param y_error_max Variable to use as maximum values for error bars around y at each value of x
 #' @param y_error_width Width of error bars
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family plots
 #' @export
 #'
@@ -82,7 +82,7 @@ bcat_plt_line <- function(df,
                           legend_hide = FALSE,
                           x_scale = NULL,
                           y_scale = NULL,
-                          color_scale = Rbearcat::scale_colour_OkabeIto(),
+                          color_scale = Rbearcat::scale_colour_UC(),
                           facet_scale = c("fixed", "free_y", "free_x", "free"),
                           nrow = NULL,
                           ncol = NULL,
@@ -127,7 +127,7 @@ bcat_plt_line <- function(df,
 
     p <- p + ggplot2::geom_ribbon(mapping = ggplot2::aes(ymin = {{y_ribbon_min}},
                                                          ymax = {{y_ribbon_max}}),
-                                  color = palette_OkabeIto_light[8])
+                                  color = .uc_reference_color(0.5))
 
   }
 
@@ -196,7 +196,7 @@ bcat_plt_line <- function(df,
                                ymin = y_highlight_min,
                                ymax = y_highlight_max,
                                alpha = 0.40,
-                               fill = palette_OkabeIto_light[8]
+                               fill = .uc_highlight_fill()
     )
 
   }
@@ -213,7 +213,7 @@ bcat_plt_line <- function(df,
                                ymin = -Inf,
                                ymax = Inf,
                                alpha = 0.40,
-                               fill = palette_OkabeIto_light[8]
+                               fill = .uc_highlight_fill()
     )
 
   }
@@ -230,7 +230,7 @@ bcat_plt_line <- function(df,
                                xmin = -Inf,
                                xmax = Inf,
                                alpha = 0.40,
-                               fill = palette_OkabeIto_light[8]
+                               fill = .uc_highlight_fill()
     )
 
   }

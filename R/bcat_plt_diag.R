@@ -14,7 +14,7 @@
 #' @param nrow Number of panel rows.
 #' @param ncol Number of panel columns.
 #' @return A patchwork object combining the diagnostic panels.
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family plots
 #' @export
 #'
@@ -55,18 +55,18 @@ bcat_plt_diag <- function(model,
   # Panel 1: Residuals vs Fitted
   if (1 %in% which) {
     p1 <- ggplot2::ggplot(diag_df, ggplot2::aes(x = fitted, y = resid)) +
-      ggplot2::geom_point(alpha = 0.6, color = palette_OkabeIto[["sky blue"]]) +
+      ggplot2::geom_point(alpha = 0.6, color = .uc_color("Bearcats Black")) +
       ggplot2::geom_hline(yintercept = 0, linetype = "dashed",
-                          color = palette_UC[["dark gray"]]) +
+                          color = .uc_reference_color()) +
       ggplot2::geom_smooth(method = "loess", se = FALSE,
-                           color = palette_UC[["Vivid red"]], linewidth = 0.7,
+                           color = .uc_color("UC Red"), linewidth = 0.7,
                            formula = y ~ x) +
       ggplot2::labs(x = "Fitted Values", y = "Residuals",
                     title = "Residuals vs Fitted") +
       theme_UC_nogrid()
     if (labels) {
       p1 <- p1 + ggplot2::geom_text(ggplot2::aes(label = label),
-                                     hjust = -0.2, size = 3, color = "gray30")
+                                     hjust = -0.2, size = 3, color = .uc_reference_color())
     }
     panels <- c(panels, list(p1))
   }
@@ -74,8 +74,8 @@ bcat_plt_diag <- function(model,
   # Panel 2: Q-Q Plot
   if (2 %in% which) {
     p2 <- ggplot2::ggplot(diag_df, ggplot2::aes(sample = std_resid)) +
-      ggplot2::stat_qq(alpha = 0.6, color = palette_OkabeIto[["sky blue"]]) +
-      ggplot2::stat_qq_line(color = palette_UC[["Vivid red"]], linewidth = 0.7) +
+      ggplot2::stat_qq(alpha = 0.6, color = .uc_color("Bearcats Black")) +
+      ggplot2::stat_qq_line(color = .uc_color("UC Red"), linewidth = 0.7) +
       ggplot2::labs(x = "Theoretical Quantiles", y = "Std. Residuals",
                     title = "Normal Q-Q") +
       theme_UC_nogrid()
@@ -85,9 +85,9 @@ bcat_plt_diag <- function(model,
   # Panel 3: Scale-Location
   if (3 %in% which) {
     p3 <- ggplot2::ggplot(diag_df, ggplot2::aes(x = fitted, y = sqrt_std_resid)) +
-      ggplot2::geom_point(alpha = 0.6, color = palette_OkabeIto[["sky blue"]]) +
+      ggplot2::geom_point(alpha = 0.6, color = .uc_color("Bearcats Black")) +
       ggplot2::geom_smooth(method = "loess", se = FALSE,
-                           color = palette_UC[["Vivid red"]], linewidth = 0.7,
+                           color = .uc_color("UC Red"), linewidth = 0.7,
                            formula = y ~ x) +
       ggplot2::labs(x = "Fitted Values", y = expression(sqrt("|Std. Residuals|")),
                     title = "Scale-Location") +
@@ -98,18 +98,18 @@ bcat_plt_diag <- function(model,
   # Panel 4: Residuals vs Leverage
   if (4 %in% which) {
     p4 <- ggplot2::ggplot(diag_df, ggplot2::aes(x = leverage, y = std_resid)) +
-      ggplot2::geom_point(alpha = 0.6, color = palette_OkabeIto[["sky blue"]]) +
+      ggplot2::geom_point(alpha = 0.6, color = .uc_color("Bearcats Black")) +
       ggplot2::geom_hline(yintercept = 0, linetype = "dashed",
-                          color = palette_UC[["dark gray"]]) +
+                          color = .uc_reference_color()) +
       ggplot2::geom_smooth(method = "loess", se = FALSE,
-                           color = palette_UC[["Vivid red"]], linewidth = 0.7,
+                           color = .uc_color("UC Red"), linewidth = 0.7,
                            formula = y ~ x) +
       ggplot2::labs(x = "Leverage", y = "Std. Residuals",
                     title = "Residuals vs Leverage") +
       theme_UC_nogrid()
     if (labels) {
       p4 <- p4 + ggplot2::geom_text(ggplot2::aes(label = label),
-                                     hjust = -0.2, size = 3, color = "gray30")
+                                     hjust = -0.2, size = 3, color = .uc_reference_color())
     }
     panels <- c(panels, list(p4))
   }

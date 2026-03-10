@@ -56,6 +56,6 @@ Other plots:
 \code{\link{bcat_plt_ts}()}
 }
 \author{
-Saani Rawat
+Saannidhya Rawat
 }
 \concept{plots}

@@ -30,5 +30,5 @@ and \code{\link[rmarkdown]{html_document}} for all available options.}
 An R Markdown output format for HTML documents.
 }
 \author{
-Saani Rawat
+Saannidhya Rawat
 }

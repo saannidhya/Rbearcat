@@ -29,33 +29,38 @@ theme_UC_nogrid(border = FALSE, ...)
 \item{...}{Additional arguments passed into \code{theme_UC}}
 }
 \description{
-These functions allow you to add UC themes to your ggplot graphics.
+These functions allow you to add University of Cincinnati themes to ggplot
+graphics using the official UC color system and digital typography
+fallbacks.
 }
 \details{
-The main theme is \code{theme_UC}, while \code{theme_UC_hgrid} and \code{theme_UC_vgrid} are used for barplots.
-
-\code{theme_UC_hgrid} only shows horizontal gridlines, while \code{theme_UC_vgrid} only shows vertical gridlines.
-These two themes also remove the outer plot border. \code{theme_UC_nogrid} removes all gridlines.
+The main theme is \code{theme_UC}, while \code{theme_UC_hgrid} and
+\code{theme_UC_vgrid} are used for plots that benefit from a single grid
+direction. \code{theme_UC_nogrid} removes all gridlines.
 }
 \examples{
 
 library(ggplot2)
 
-p <- ggplot(data = iris,
-            mapping = aes(x = Petal.Width, y = Petal.Length, color = Species)) +
- geom_jitter(size = 1.5) +
- labs(x = "Petal Width",
-      y = "Petal Length",
-      title = "Iris Example",
-      subtitle = "Width vs Length by Species",
-      caption = "Note: This is a caption") +
- facet_wrap(~Species)
+p <- ggplot(
+  data = iris,
+  mapping = aes(x = Petal.Width, y = Petal.Length, color = Species)
+) +
+  geom_jitter(size = 1.5) +
+  labs(
+    x = "Petal Width",
+    y = "Petal Length",
+    title = "Iris Example",
+    subtitle = "Width vs Length by Species",
+    caption = "Note: This is a caption"
+  ) +
+  facet_wrap(~Species)
 
 p + theme_UC()
 p + theme_UC_hgrid()
 p + theme_UC_vgrid()
 }
 \author{
-Saani Rawat
+Saannidhya Rawat
 }
 \concept{themes}

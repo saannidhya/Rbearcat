@@ -1,8 +1,3 @@
-/* source */
-/* https://github.com/rstudio-education/sharing-short-notice/blob/master/assets/css/my-theme.css */
-
-/* title slide */
-
 .title-slide {
   background-image: url(images/title-slide.png);
   background-size: cover;
@@ -10,37 +5,17 @@
 }
 
 .title-slide h1 {
-  font-family: 'Graphik Light', Arial;
   color: #E00122;
   font-size: 3em;
-  word-wrap: break-word;
-  letter-spacing: 1pt;
-  font-weight: 300;
+  letter-spacing: 0.02em;
   margin-bottom: -10px !important;
 }
 
-.title-slide h4 {
-  font-family: 'Graphik Medium', Arial;
-  font-weight: 400;
-  color: #E00122;
-  font-size: 1em;
-  text-transform: none;
-}
-
-.title-slide h5 {
-  font-family: 'Graphik Medium', Arial;
-  font-weight: 200;
-  color: #E00122;
-  text-shadow: none;
-  text-transform: uppercase;
-  margin-bottom: 0px !important;
-}
-
+.title-slide h4,
+.title-slide h5,
 .title-slide a {
-  color: #E00122;
+  color: #B8011C;
 }
-
-/* title slide-2 */
 
 .title-slide-2 {
   background-image: url(images/title-slide-2.png);
@@ -48,261 +23,187 @@
   background-color: #ffffff;
 }
 
-.title-slide-2 h1 {
-  font-family: 'Graphik Light', Arial;
-  color: #ffffff;
-  font-size: 3em;
-  word-wrap: break-word;
-  letter-spacing: 1pt;
-  font-weight: 300;
-  margin-bottom: -10px !important;
-}
-
-.title-slide-2 h4 {
-  font-family: 'Graphik Medium', Arial;
-  font-weight: 400;
-  color: #ffffff;
-  font-size: 1em;
-  text-transform: none;
-}
-
-.title-slide-2 h5 {
-  font-family: 'Graphik Medium', Arial;
-  font-weight: 200;
-  color: #ffffff;
-  text-shadow: none;
-  text-transform: uppercase;
-  margin-bottom: 0px !important;
-}
-
+.title-slide-2 h1,
+.title-slide-2 h4,
+.title-slide-2 h5,
 .title-slide-2 a {
   color: #ffffff;
 }
 
-.remark-slide-content p, ul, ol, li {
-  font-size: 1.6rem;
+.remark-slide-content {
+  background:
+    linear-gradient(180deg, rgba(224, 1, 34, 0.05), rgba(224, 1, 34, 0) 6rem),
+    #ffffff;
+  color: #333333;
 }
 
-.remark-slide-content {
-  background-color: #ffffff;
+.remark-slide-content h1,
+.remark-slide-content h2 {
+  color: #E00122;
+  letter-spacing: 0.01em;
+}
+
+.remark-slide-content h3,
+.remark-slide-content h4,
+.remark-slide-content h5,
+.remark-slide-content h6 {
+  color: #B8011C;
+}
+
+.remark-slide-content p,
+.remark-slide-content ul,
+.remark-slide-content ol,
+.remark-slide-content li {
+  font-size: 1.45rem;
 }
 
 .remark-slide-content h1 {
-	margin-bottom: 0.5em !important;
+  margin-bottom: 0.45em !important;
 }
 
 .footnote {
-	bottom: 1em;
-	font-size: 75%;
+  bottom: 1em;
+  font-size: 75%;
+  color: #B8011C;
 }
 
-img {
-	margin-bottom: 1.5rem;
-	overflow: hidden;
-	/*background: #fff;*/
+img,
+video,
+iframe {
+  max-width: 100%;
 }
-
-/* code */
-/* https://github.com/rstudio/blogdown/blob/master/docs/02-hugo.Rmd */
 
 pre {
-  border: 1px solid #fff;
-  box-shadow: 0px 0px 4px #282a36;
+  border: 1px solid rgba(216, 213, 208, 0.75);
+  border-left: 4px solid #E00122;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
   padding: 0.25em;
-  background-color: #fff;
+  background-color: #fbfbfb;
   overflow-x: auto;
-  border-radius: 0px; /*undo rounded corners*/
+  border-radius: 0;
 }
 
-pre code {
-  background: none;
-  font-size: 0.8rem;
+pre code,
+.hljs,
+.hljs-solarized-light .hljs {
+  background: transparent !important;
+  color: #333333;
 }
 
-.hljs {
-	background: #fff !important;
-}
-
-.display {
-  font-weight: 700;
-  color: #E7553C;
-}
-
-.title {
-  font-family: 'Karla', serif;
-  font-weight: 400;
-}
-
-/* link color */
-a, a > code {
-  color: #E7553C;
-}
-
-
-:any-link {
-    color: #E7553C;
-    text-decoration: underline;
-}
-
-
-/* mouse over link */
-a:hover, a:active, a:focus {
-    color: rgba(231,85,60,.8);
-    text-decoration: underline;
-}
-
-.remark-code {
-  color: #E7553C;
-  font-size: 1.25em;
-}
-
+a,
+a > code,
+:any-link,
+.remark-code,
 .remark-inline-code {
-  color: #E7553C;
-  font-size: 1em;
+  color: #B8011C;
+}
+
+a:hover,
+a:active,
+a:focus {
+  color: #E00122;
 }
 
 .remark-code-line-highlighted {
-  background-color:  #bed3eca1;
-}
-
-/* darken up code and results */
-
-.hljs-solarized-light .hljs {
-  color: #2B3D43;
+  background-color: rgba(234, 219, 193, 0.55);
 }
 
 .inverse {
-  background-color: #2E1A47;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0)),
+    #B8011C;
   color: #FFFFFF;
   text-shadow: none;
 }
 
-.inverse .remark-inline-code {
-  color: #8be9fd;
-}
-
+.inverse .remark-inline-code,
 .inverse a {
-  color: #fff;
+  color: #FFFFFF;
 }
 
 .inverse a:hover {
-  color: #bed3ec;
+  color: #F3F3F3;
 }
 
+.left-column,
+.left-column1 {
+  color: #666666;
+  font-size: 18px;
+}
 
-/* Two-column layout */
 .left-column {
-  color: #777;
   width: 30%;
   height: 92%;
   float: left;
-  font-size: 18px;
-}
-
-.left-column h2:last-of-type, .left-column h3:last-child {
-  color: #000;
 }
 
 .left-column1 {
-  color: #777;
   width: 34%;
   height: 92%;
   float: left;
-  font-size: 18px;
+}
+
+.left-column h2:last-of-type,
+.left-column h3:last-child {
+  color: #333333;
 }
 
 .right-column {
   width: 67%;
   float: right;
-  padding-top: 0em;
 }
 
 .right-column1 {
   width: 63%;
   float: right;
-  padding-top: 0em;
 }
 
 .pull-left {
   float: left;
   width: 47%;
 }
+
 .pull-right {
   float: right;
   width: 47%;
 }
+
 .pull-right ~ * {
   clear: both;
 }
 
-img, video, iframe {
-  max-width: 100%;
-}
 blockquote {
-  border-left: solid 5px lightgray;
+  border-left: 4px solid #E00122;
   padding-left: 1em;
+  background: #F3F3F3;
 }
+
 table {
   margin: auto;
-  border-top: 1px solid #666;
-  border-bottom: 1px solid #666;
+  border-collapse: collapse;
+  border-top: 2px solid #E00122;
+  border-bottom: 2px solid #D8D5D0;
 }
-table thead th { border-bottom: 1px solid #ddd; }
-th, td { padding: 5px; }
-thead, tfoot, tr:nth-child(even) { background: #eee }
 
-@page { margin: 0; }
+table thead {
+  background: #E00122;
+  color: #FFFFFF;
+}
 
-/* Wider cols */
+th,
+td {
+  padding: 6px 8px;
+}
+
+tbody tr:nth-child(even) {
+  background: #F3F3F3;
+}
+
+@page {
+  margin: 0;
+}
 
 .right-wide {
   width: 60%;
   float: right;
-  padding-top: 1em;
 }
-
-.left-narrow {
-  width: 40%;
-  float: left;
-  padding-top: 1em;
-}
-
-.left-wide {
-  width: 60%;
-  float: left;
-  padding-top: 1em;
-}
-
-.right-narrow {
-  width: 40%;
-  float: right;
-  padding-top: 1em;
-}
-
-/* footer */
-
-div.my-footer {
-    position: absolute;
-    bottom: 0px;
-    left: 0px;
-    height: 20px;
-    width: 100%;
-}
-
-div.my-footer span {
-    font-size: 10pt;
-    color: #ffffff;
-    position: absolute;
-    left: 15px;
-    bottom: 2px;
-}
-
-a.footer-link {
-    position: absolute;
-    bottom: 5px;
-    right: 50px;
-    height: 40px;
-    width: 150px;
-    color: #E7553C;
-}
-

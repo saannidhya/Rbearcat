@@ -32,7 +32,7 @@
 #' @param x_refline Vertical reference lines.
 #' @param y_refline Horizontal reference lines.
 #' @return A ggplot object.
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family plots
 #' @export
 #'
@@ -69,7 +69,7 @@ bcat_plt_box <- function(df,
                          legend_hide = FALSE,
                          x_scale = NULL,
                          y_scale = NULL,
-                         fill_scale = scale_fill_OkabeIto(),
+                         fill_scale = scale_fill_UC(),
                          facet_scale = c("fixed", "free_y", "free_x", "free"),
                          nrow = NULL,
                          ncol = NULL,
@@ -104,18 +104,18 @@ bcat_plt_box <- function(df,
 
   # Box or violin
   if (violin) {
-    p <- p + ggplot2::geom_violin(alpha = 0.7, color = "gray40")
+    p <- p + ggplot2::geom_violin(alpha = 0.7, color = .uc_reference_color())
   } else {
     p <- p + ggplot2::geom_boxplot(notch = notch, alpha = 0.7,
                                    outlier.shape = 21,
-                                   outlier.fill = palette_UC[["Vivid red"]],
-                                   outlier.color = palette_UC[["Vivid red"]])
+                                   outlier.fill = .uc_color("UC Red"),
+                                   outlier.color = .uc_color("UC Red"))
   }
 
   # Jittered points
   if (jitter) {
     p <- p + ggplot2::geom_jitter(width = jitter_width, alpha = alpha,
-                                  size = 1, color = "gray30")
+                                  size = 1, color = .uc_text_color())
   }
 
   p <- p + x_scale + y_scale + fill_scale

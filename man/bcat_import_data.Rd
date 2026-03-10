@@ -42,6 +42,6 @@ Other utilities:
 \code{\link{bcat_source_rmd}()}
 }
 \author{
-Saani Rawat
+Saannidhya Rawat
 }
 \concept{utilities}

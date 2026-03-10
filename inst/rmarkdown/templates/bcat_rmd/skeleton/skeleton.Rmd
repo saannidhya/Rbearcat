@@ -1,6 +1,6 @@
 ---
 title: "UC R Markdown Template"
-author: "Saani Rawat"
+author: "Saannidhya Rawat"
 date: "`r format(Sys.Date(), '%B %e, %Y')`"
 output:
   Rbearcat::UC_html_document: default
@@ -9,7 +9,7 @@ output:
 bibliography: "references.bib"
 biblio-style: "apalike"
 link-citations: true
-mainfont: Times New Roman
+mainfont: Open Sans
 fontsize: 12pt
 ---
 
@@ -38,7 +38,7 @@ library(flextable)
 # set default Rmd options
 Rbearcat::bcat_setup_rmd()
 
-# set default CTMD geoms
+# set default UC geoms
 Rbearcat::set_UC_geoms()
 
 # output type
@@ -77,7 +77,7 @@ A numbered list.
 
 ```{r line-plot, fig.cap="A Line Plot"}
 
-# using function from Rctmd package
+# using function from Rbearcat package
 Rbearcat::bcat_plt_line(df = economics,
                      x = date,
                      y = unemploy)
@@ -86,12 +86,12 @@ Rbearcat::bcat_plt_line(df = economics,
 
 ```{r bar-plot, fig.cap = "A Bar Plot"}
 
-# using ggplot2, but adding custom theme from Rctmd package
+# using ggplot2, but adding custom theme from Rbearcat package
 iris %>%
   dplyr::group_by(Species) %>%
   dplyr::summarise(sepal_length_mean = mean(Sepal.Length)) %>%
   ggplot2::ggplot(ggplot2::aes(x = Species, y = sepal_length_mean)) +
-  ggplot2::geom_col(fill = Rbearcat::palette_OkabeIto["sky blue"]) +
+  ggplot2::geom_col(fill = Rbearcat::palette_UC["UC Red"]) +
   ggplot2::coord_flip() +
   Rbearcat::theme_UC_vgrid()
 
@@ -99,7 +99,7 @@ iris %>%
 
 ```{r scatter-plot, fig.cap = "A Scatter Plot", out.width="100%", fig.width=8.57}
 
-# using function from Rctmd package
+# using function from Rbearcat package
 Rbearcat::bcat_plt_point(iris,
                       x = Sepal.Length,
                       y = Sepal.Width,

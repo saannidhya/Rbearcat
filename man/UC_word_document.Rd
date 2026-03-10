@@ -22,5 +22,5 @@ and \code{\link[rmarkdown]{word_document}} for all available options.}
 An R Markdown output format for Word documents (docx).
 }
 \author{
-Saani Rawat
+Saannidhya Rawat
 }

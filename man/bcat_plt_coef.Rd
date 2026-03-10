@@ -19,7 +19,7 @@ bcat_plt_coef(
   legend_lab = "Model",
   legend_position = "bottom",
   legend_hide = FALSE,
-  color_scale = scale_colour_OkabeIto()
+  color_scale = scale_colour_UC()
 )
 }
 \arguments{
@@ -32,7 +32,7 @@ bcat_plt_coef(
 \item{coef_rename}{Named character vector to rename coefficients.
 If NULL (default), auto-cleans names to Title Case.}
 
-\item{highlight}{Character vector of term names to highlight in UC Vivid Red.}
+\item{highlight}{Character vector of term names to highlight in UC Red.}
 
 \item{dodge_width}{Numeric. Dodge width for multi-model comparison. Default is 0.4.}
 
@@ -83,6 +83,6 @@ Other plots:
 \code{\link{bcat_plt_ts}()}
 }
 \author{
-Saani Rawat
+Saannidhya Rawat
 }
 \concept{plots}

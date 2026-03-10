@@ -3,7 +3,7 @@
 #' Sets default code chunk options and configures options for kable tables.
 #' Call at the start of Rmd file in "setup" chunk.
 #'
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family utilities
 #' @export
 #'

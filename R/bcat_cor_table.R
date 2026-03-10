@@ -19,7 +19,7 @@
 #' @param doc_type Character. Force output format. Auto-detected if NULL.
 #' @param ... Additional arguments passed to table formatting.
 #' @return A formatted table object.
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family tables
 #' @export
 #'
@@ -34,8 +34,8 @@ bcat_cor_table <- function(df,
                            p_threshold = c(0.01, 0.05, 0.1),
                            caption = NULL,
                            font_size = 12,
-                           header_bg_color = palette_UC[["Vivid red"]],
-                           header_txt_color = "white",
+                           header_bg_color = palette_UC[["UC Red"]],
+                           header_txt_color = palette_UC[["White"]],
                            striped = TRUE,
                            doc_type = NULL,
                            ...) {

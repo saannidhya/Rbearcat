@@ -4,3 +4,6 @@
 *.o
 *.so
 *.dll
+/doc/
+/Meta/
+.vscode/

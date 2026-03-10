@@ -22,7 +22,7 @@ bcat_plt_ts(
   legend_hide = FALSE,
   x_scale = NULL,
   y_scale = NULL,
-  color_scale = scale_colour_OkabeIto(),
+  color_scale = scale_colour_UC(),
   layer_points = FALSE,
   x_highlight_min = NULL,
   x_highlight_max = NULL,
@@ -100,6 +100,6 @@ Other plots:
 \code{\link{bcat_plt_point}()}
 }
 \author{
-Saani Rawat
+Saannidhya Rawat
 }
 \concept{plots}

@@ -11,7 +11,7 @@
 #' @param labels format to use for displaying labels
 #' @param ... additional arguments passed to \code{ggplot2::scale_x_date}
 #'
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @export
 #' @examples
 #'

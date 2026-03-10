@@ -19,13 +19,13 @@
 #' @param caption Character. Table caption.
 #' @param footer Character. Table footnote.
 #' @param font_size Numeric. Font size. Default is 12.
-#' @param header_bg_color Background color for header. Default is UC Vivid Red.
+#' @param header_bg_color Background color for header. Default is UC Red.
 #' @param header_txt_color Text color for header. Default is white.
 #' @param striped Logical. Zebra striping? Default is TRUE.
 #' @param doc_type Character. Force output format. Auto-detected if NULL.
 #' @param ... Additional arguments passed to \code{modelsummary::modelsummary()}.
 #' @return A formatted table object.
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family tables
 #' @export
 #'
@@ -46,8 +46,8 @@ bcat_reg_table <- function(models,
                            caption = NULL,
                            footer = NULL,
                            font_size = 12,
-                           header_bg_color = palette_UC[["Vivid red"]],
-                           header_txt_color = "white",
+                           header_bg_color = palette_UC[["UC Red"]],
+                           header_txt_color = palette_UC[["White"]],
                            striped = TRUE,
                            doc_type = NULL,
                            ...) {
@@ -88,15 +88,27 @@ bcat_reg_table <- function(models,
 
   # Apply UC styling
   if (output_format == "kableExtra") {
-    bootstrap_opts <- c("hover", "condensed")
-    if (striped) bootstrap_opts <- c(bootstrap_opts, "striped")
+    if (doc_type %in% c("html")) {
+      bootstrap_opts <- c("hover", "condensed")
+      if (striped) bootstrap_opts <- c(bootstrap_opts, "striped")
 
-    tbl <- tbl %>%
-      kableExtra::kable_styling(font_size = font_size,
-                                bootstrap_options = bootstrap_opts) %>%
-      kableExtra::row_spec(0, bold = TRUE,
-                           background = header_bg_color,
-                           color = header_txt_color)
+      tbl <- tbl %>%
+        kableExtra::kable_styling(font_size = font_size,
+                                  bootstrap_options = bootstrap_opts) %>%
+        kableExtra::row_spec(0, bold = TRUE,
+                             background = header_bg_color,
+                             color = header_txt_color)
+    } else {
+      latex_opts <- "HOLD_position"
+      if (striped) latex_opts <- c(latex_opts, "striped")
+
+      tbl <- tbl %>%
+        kableExtra::kable_styling(font_size = font_size,
+                                  latex_options = latex_opts) %>%
+        kableExtra::row_spec(0, bold = TRUE,
+                             background = header_bg_color,
+                             color = header_txt_color)
+    }
 
     if (!is.null(footer)) {
       tbl <- kableExtra::footnote(tbl, general = footer,
@@ -106,15 +118,28 @@ bcat_reg_table <- function(models,
     tbl <- tbl %>%
       flextable::color(color = header_txt_color, part = "header") %>%
       flextable::bg(bg = header_bg_color, part = "header") %>%
+      flextable::font(fontname = .uc_font_family("sans")) %>%
       flextable::fontsize(size = font_size) %>%
       flextable::bold(part = "header") %>%
+      flextable::border_remove() %>%
+      flextable::hline(part = "all",
+                       border = officer::fp_border(color = .uc_border_color())) %>%
       flextable::autofit()
 
     if (striped) {
       tbl <- flextable::theme_zebra(tbl,
                                     odd_header = header_bg_color,
-                                    odd_body = "#F2F2F2",
-                                    even_header = header_bg_color)
+                                    even_header = header_bg_color,
+                                    odd_body = .uc_table_stripe(),
+                                    even_body = .uc_color("White"))
+    }
+
+    if (!is.null(caption)) {
+      tbl <- flextable::set_caption(tbl, caption = caption)
+    }
+
+    if (!is.null(footer)) {
+      tbl <- flextable::add_footer_lines(tbl, values = footer)
     }
   }
 

@@ -1,9 +1,0 @@
-book_filename: "book_filename"
-delete_merged_file: true
-language:
-  ui:
-    chapter_name: ""
-  label:
-    fig: "FIGURE "
-    tab: "TABLE "
-output_dir: "docs"

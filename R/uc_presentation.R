@@ -6,7 +6,7 @@
 #' If \code{NULL} (default), function will use the preamble.tex file included with the package.
 #' @param ... other options passed to \code{rmarkdown::beamer_presentation}
 #'
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @export
 #'
 bcat_beamer <- function(in_header = NULL,
@@ -20,7 +20,7 @@ bcat_beamer <- function(in_header = NULL,
   rmarkdown::beamer_presentation(includes = rmarkdown::includes(in_header = in_header),
                                  highlight = "tango",
                                  latex_engine = "xelatex",
-                                 theme = "Warsaw",
+                                 theme = "default",
                                  ...)
 
 }
@@ -35,7 +35,7 @@ bcat_beamer <- function(in_header = NULL,
 #' If \code{NULL} (default), function will use the insert-logo.html file included with the package.
 #' @param ... arguments passed to \code{xaringan::moon_reader}
 #'
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @export
 #'
 bcat_xaringan <- function(css = NULL,

@@ -6,7 +6,7 @@
 #' @param df The data to be displayed.
 #' @param x Variable to map to the x-axis.
 #' @param bins Number of bins. If NULL (default), uses ggplot2's automatic selection.
-#' @param fill Fill color for bars. Default is Okabe-Ito sky blue.
+#' @param fill Fill color for bars. Default is UC Steger Silver.
 #' @param facet Facetting variable(s). Wrap in \code{vars()}.
 #' @param density Logical. Overlay density curve? Default is FALSE.
 #' @param mean_line Logical. Draw dashed vertical line at mean? Default is TRUE.
@@ -26,7 +26,7 @@
 #' @param x_refline Vector of x-values for vertical reference lines.
 #' @param y_refline Vector of y-values for horizontal reference lines.
 #' @return A ggplot object.
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family plots
 #' @export
 #'
@@ -44,7 +44,7 @@
 bcat_plt_hist <- function(df,
                           x,
                           bins = NULL,
-                          fill = palette_OkabeIto[["sky blue"]],
+                          fill = palette_UC[["Steger Silver"]],
                           facet = NULL,
                           density = FALSE,
                           mean_line = TRUE,
@@ -77,14 +77,14 @@ bcat_plt_hist <- function(df,
 
   # Density curve
   if (density) {
-    p <- p + ggplot2::geom_density(color = palette_UC[["Vivid red"]], linewidth = 1)
+    p <- p + ggplot2::geom_density(color = .uc_color("UC Dark Red"), linewidth = 1)
   }
 
   # Mean line
   if (mean_line) {
     p <- p + ggplot2::geom_vline(
       ggplot2::aes(xintercept = mean({{ x }}, na.rm = TRUE)),
-      linetype = "dashed", color = palette_UC[["dark gray"]], linewidth = 0.75
+      linetype = "dashed", color = .uc_reference_color(), linewidth = 0.75
     )
   }
 

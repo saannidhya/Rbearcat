@@ -2,7 +2,7 @@
 
 **Date:** 2026-03-09
 **Package:** Rbearcat v0.1.0
-**Author:** Saani Rawat (rawatsa@mail.uc.edu)
+**Author:** Saannidhya Rawat (rawatsa@mail.uc.edu)
 
 ## Context
 

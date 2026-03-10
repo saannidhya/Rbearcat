@@ -9,8 +9,8 @@ bcat_fmt_style_table(
   caption = NULL,
   footer = NULL,
   header = NULL,
-  header_bg_color = palette_UC[["Vivid red"]],
-  header_txt_color = "white",
+  header_bg_color = palette_UC[["UC Red"]],
+  header_txt_color = palette_UC[["White"]],
   align,
   font_size = 12,
   striped = TRUE,
@@ -33,7 +33,7 @@ bcat_fmt_style_table(
 
 \item{header}{Character. Spanning header text above all columns.}
 
-\item{header_bg_color}{Background fill color for header. Default is UC Vivid Red.}
+\item{header_bg_color}{Background fill color for header. Default is UC Red.}
 
 \item{header_txt_color}{Text color for header. Default is white.}
 
@@ -75,6 +75,6 @@ Other tables:
 \code{\link{bcat_sum_table}()}
 }
 \author{
-Saani Rawat
+Saannidhya Rawat
 }
 \concept{tables}

@@ -8,7 +8,7 @@ bcat_plt_hist(
   df,
   x,
   bins = NULL,
-  fill = palette_OkabeIto[["sky blue"]],
+  fill = palette_UC[["Steger Silver"]],
   facet = NULL,
   density = FALSE,
   mean_line = TRUE,
@@ -36,7 +36,7 @@ bcat_plt_hist(
 
 \item{bins}{Number of bins. If NULL (default), uses ggplot2's automatic selection.}
 
-\item{fill}{Fill color for bars. Default is Okabe-Ito sky blue.}
+\item{fill}{Fill color for bars. Default is UC Steger Silver.}
 
 \item{facet}{Facetting variable(s). Wrap in \code{vars()}.}
 
@@ -105,6 +105,6 @@ Other plots:
 \code{\link{bcat_plt_ts}()}
 }
 \author{
-Saani Rawat
+Saannidhya Rawat
 }
 \concept{plots}

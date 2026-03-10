@@ -11,11 +11,11 @@ util_git_check_uncommitted(path = ".", dir_ignore = "docs/")
 
 \item{dir_ignore}{name of subdirectory to skip over for uncommitted files.
 should generally be the output directory for rmarkdown rendered files
-(e.g., "docs/" for CTMD bookdown projects.)}
+(e.g., "docs/" for bookdown projects.)}
 }
 \description{
 Check if git repo has uncommitted changes
 }
 \author{
-David A. Diaz
+Saannidhya Rawat
 }

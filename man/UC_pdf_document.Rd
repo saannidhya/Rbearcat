@@ -34,5 +34,5 @@ and \code{\link[rmarkdown]{pdf_document}} for all available options.}
 An R Markdown output format for PDF documents.
 }
 \author{
-Saani Rawat
+Saannidhya Rawat
 }

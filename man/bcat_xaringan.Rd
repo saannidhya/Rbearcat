@@ -19,5 +19,5 @@ If \code{NULL} (default), function will use the insert-logo.html file included w
 An R Markdown output format for remark.js slides (HTML).
 }
 \author{
-Saani Rawat
+Saannidhya Rawat
 }

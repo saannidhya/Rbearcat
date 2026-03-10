@@ -243,7 +243,7 @@ Replace the function body in `R/bcat_import_data.R`. Key change: remove `assign(
 #' @return A named list of data frames. Names are derived from filenames (without extension).
 #'   Use \code{list2env(result, envir = .GlobalEnv)} to assign each to the global environment.
 #'
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family utilities
 #' @export
 #'
@@ -354,7 +354,7 @@ The main function signature remains identical — no breaking changes. Each inte
 #' @param doc_type Manually set document type. Auto-detected if not specified.
 #' @param ... Additional arguments passed to \code{knitr::kable}.
 #' @return A formatted table object (kableExtra for HTML/PDF, flextable for Word/PPTX).
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family tables
 #' @export
 #'
@@ -621,7 +621,7 @@ Create `R/bcat_reg_table.R`:
 #'   \code{"docx"}, \code{"pptx"}. Auto-detected if not specified.
 #' @param ... Additional arguments passed to \code{modelsummary::modelsummary()}.
 #' @return A formatted table object (kableExtra for HTML/PDF, flextable for Word/PPTX).
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family tables
 #' @export
 #'
@@ -808,7 +808,7 @@ Create `R/bcat_sum_table.R`:
 #' @param doc_type Character. Force output format. Auto-detected if NULL.
 #' @param ... Additional arguments passed to table formatting.
 #' @return A formatted table object.
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family tables
 #' @export
 #'
@@ -982,7 +982,7 @@ Create `R/bcat_cor_table.R`:
 #' @param doc_type Character. Force output format. Auto-detected if NULL.
 #' @param ... Additional arguments passed to table formatting.
 #' @return A formatted table object.
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family tables
 #' @export
 #'
@@ -1164,7 +1164,7 @@ Create `R/bcat_plt_hist.R`:
 #' @param x_refline Vector of x-values for vertical reference lines.
 #' @param y_refline Vector of y-values for horizontal reference lines.
 #' @return A ggplot object.
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family plots
 #' @export
 #'
@@ -1346,7 +1346,7 @@ Create `R/bcat_plt_box.R`:
 #' @param x_refline Vertical reference lines.
 #' @param y_refline Horizontal reference lines.
 #' @return A ggplot object.
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family plots
 #' @export
 #'
@@ -1553,7 +1553,7 @@ Create `R/bcat_plt_coef.R`:
 #' @param legend_hide Logical. Hide legend?
 #' @param color_scale \code{scale_color_} function.
 #' @return A ggplot object.
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family plots
 #' @export
 #'
@@ -1734,7 +1734,7 @@ Create `R/bcat_plt_diag.R`:
 #' @param nrow Number of panel rows. Default is 2.
 #' @param ncol Number of panel columns. Default is 2.
 #' @return A patchwork object combining the diagnostic panels.
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family plots
 #' @export
 #'
@@ -1967,7 +1967,7 @@ Create `R/bcat_plt_ts.R`:
 #' @param x_highlight_max Date(s) at which to end highlight region(s).
 #' @param y_refline Horizontal reference line(s).
 #' @return A ggplot or patchwork object.
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family plots
 #' @export
 #'
@@ -2456,7 +2456,7 @@ Create `R/bcat_new_quarto.R`:
 #'   working directory.
 #' @param overwrite Logical. Overwrite existing files? Default is FALSE.
 #' @return Invisible path to the created template file.
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family utilities
 #' @export
 #'

@@ -1,9 +1,0 @@
-# Appendix {-}
-
-<!--
-Include supplementary information in this section. Examples include:
-
-* Tool code/script
-* Testing effort results and/or results file location
-* If the tool is built in Excel, DO NOT ATTACH THE EXCEL FILE
--->

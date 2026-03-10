@@ -10,5 +10,5 @@ set_UC_geoms()
 Apply UC default colors to ggplot2 geoms. Note: only applies during session.
 }
 \author{
-David A. Diaz
+Saannidhya Rawat
 }

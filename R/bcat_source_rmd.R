@@ -3,7 +3,7 @@
 #' Utility function to run all code chunks in an Rmd file.
 #'
 #' @param rmd character. Rmd file from which to run all code chunks.
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family utilities
 #' @export
 #' @source https://stackoverflow.com/questions/10966109/how-to-source-r-markdown-file-like-sourcemyfile-r

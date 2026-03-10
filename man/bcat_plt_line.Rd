@@ -21,7 +21,7 @@ bcat_plt_line(
   legend_hide = FALSE,
   x_scale = NULL,
   y_scale = NULL,
-  color_scale = Rbearcat::scale_colour_OkabeIto(),
+  color_scale = Rbearcat::scale_colour_UC(),
   facet_scale = c("fixed", "free_y", "free_x", "free"),
   nrow = NULL,
   ncol = NULL,
@@ -148,6 +148,6 @@ Other plots:
 \code{\link{bcat_plt_ts}()}
 }
 \author{
-Saani Rawat
+Saannidhya Rawat
 }
 \concept{plots}

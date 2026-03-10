@@ -9,7 +9,7 @@
 #' @param collapse specify level at which to collapse the table of contents.
 #' @param ... other options passed to \code{bookdown::gitbook}
 #'
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @export
 #'
 bcat_gitbook <- function(css = NULL,
@@ -38,7 +38,7 @@ bcat_gitbook <- function(css = NULL,
 
 }
 
-#' Rctmd PDF Book
+#' Rbearcat PDF Book
 #'
 #' An R Markdown output format for the PDF books.
 #'
@@ -50,7 +50,7 @@ bcat_gitbook <- function(css = NULL,
 #' @param ... other options passed to \code{bookdown::pdf_book}
 #'
 #'
-#' @author David A. Diaz
+#' @author Saannidhya Rawat
 #' @export
 #'
 bcat_pdf_book <- function(in_header = NULL,

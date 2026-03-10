@@ -16,5 +16,5 @@ If \code{NULL} (default), function will use the preamble.tex file included with 
 An R Markdown output format for Beamer presentations (PDF).
 }
 \author{
-Saani Rawat
+Saannidhya Rawat
 }

@@ -21,5 +21,5 @@ If \code{NULL} (default), function will use the footer.html file included with t
 An R Markdown output format for the Gitbook format (HTML).
 }
 \author{
-Saani Rawat
+Saannidhya Rawat
 }

@@ -1,6 +1,6 @@
 ---
 title: "UC Xaringan Template"
-author: "Saani Rawat"
+author: "Saannidhya Rawat"
 output:
   Rbearcat::bcat_xaringan: 
     nature:
@@ -40,7 +40,7 @@ Rbearcat::bcat_setup_rmd()
 # update figure setting from util_setup_rmd
 knitr::opts_chunk$set(out.width = "50%", fig.retina = 3)
 
-# set default CTMD geoms
+# set default UC geoms
 Rbearcat::set_UC_geoms()
 ```
 

@@ -10,7 +10,7 @@
 #' @return A named list of data frames. Names are derived from filenames (without extension).
 #'   Use \code{list2env(result, envir = .GlobalEnv)} to assign each to the global environment.
 #'
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family utilities
 #' @export
 #' @importFrom stats setNames

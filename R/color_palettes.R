@@ -55,17 +55,23 @@ palette_truist <- c("truist purple"     = "#2E1A47",
 
 #' UC Color Palette
 #'
-#' Color palette based on UC color scheme. Contains three main colors: Red, Black and White.
+#' Official University of Cincinnati brand colors.
+#'
+#' The palette combines the current primary colors from UC's visual identity
+#' system with the expanded palette recommended for data visualization.
+#' Canonical brand names are included alongside a small set of legacy aliases
+#' used by earlier versions of this package.
 #' Note: To extract hex colors, convert palette using \code{as.vector}.
 #' @family palettes
 #' @rdname palette_UC
 #' @export
 
-palette_UC <- c("black"             = "#000000",
-                "white"             = "#ffffff",
-                "Vivid red"         = "#E00122",
-                "Vivid cyan"        = "#01e0bf",
-                "Vivid blue"        = "#0192e0",
-                "Vivid lime green"  = "#01e04f",
-                "dark gray"         = "#787878"
+palette_UC <- c(
+  .uc_brand_colors,
+  "black" = .uc_color("Black"),
+  "white" = .uc_color("White"),
+  "gray" = .uc_color("Grey"),
+  "grey" = .uc_color("Grey"),
+  "dark gray" = .uc_color("Bearcats Black"),
+  "Vivid red" = .uc_color("UC Red")
 )

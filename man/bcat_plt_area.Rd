@@ -21,7 +21,7 @@ bcat_plt_area(
   legend_hide = FALSE,
   x_scale = NULL,
   y_scale = NULL,
-  fill_scale = Rbearcat::scale_fill_OkabeIto(),
+  fill_scale = Rbearcat::scale_fill_UC(),
   facet_scale = c("fixed", "free_y", "free_x", "free"),
   nrow = NULL,
   ncol = NULL,
@@ -113,6 +113,6 @@ Other plots:
 \code{\link{bcat_plt_ts}()}
 }
 \author{
-Saani Rawat
+Saannidhya Rawat
 }
 \concept{plots}

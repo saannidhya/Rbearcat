@@ -5,13 +5,19 @@
 \alias{palette_UC}
 \title{UC Color Palette}
 \format{
-An object of class \code{character} of length 7.
+An object of class \code{character} of length 17.
 }
 \usage{
 palette_UC
 }
 \description{
-Color palette based on UC color scheme. Contains three main colors: Red, Black and White.
+Official University of Cincinnati brand colors.
+}
+\details{
+The palette combines the current primary colors from UC's visual identity
+system with the expanded palette recommended for data visualization.
+Canonical brand names are included alongside a small set of legacy aliases
+used by earlier versions of this package.
 Note: To extract hex colors, convert palette using \code{as.vector}.
 }
 \seealso{
@@ -19,6 +25,7 @@ Other palettes:
 \code{\link{palette_OkabeIto}},
 \code{\link{palette_truist}},
 \code{\link{scale_OkabeIto}()},
+\code{\link{scale_UC}()},
 \code{\link{scale_truist}()}
 }
 \concept{palettes}

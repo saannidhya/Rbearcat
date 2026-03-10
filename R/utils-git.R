@@ -3,10 +3,10 @@
 #' @param path the path to the directory to check.
 #' @param dir_ignore name of subdirectory to skip over for uncommitted files.
 #' should generally be the output directory for rmarkdown rendered files
-#' (e.g., "docs/" for CTMD bookdown projects.)
+#' (e.g., "docs/" for bookdown projects.)
 #'
 #' @export
-#' @author David A. Diaz
+#' @author Saannidhya Rawat
 util_git_check_uncommitted <- function(path = ".",
                                        dir_ignore = "docs/") {
 
@@ -36,7 +36,7 @@ util_git_check_uncommitted <- function(path = ".",
 #' @param path the path to the directory
 #'
 #' @export
-#' @author David A. Diaz
+#' @author Saannidhya Rawat
 util_git_commit_id <- function(path = "."){
 
   if(git2r::in_repository(path = path)){

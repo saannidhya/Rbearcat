@@ -50,5 +50,5 @@ bcat_plt_line(df = economics,
               x_scale = scale_x_dt(economics, date, round_unit = "5 years"))
 }
 \author{
-Saani Rawat
+Saannidhya Rawat
 }

@@ -23,6 +23,6 @@ Other utilities:
 \code{\link{bcat_setup_rmd}()}
 }
 \author{
-Saani Rawat
+Saannidhya Rawat
 }
 \concept{utilities}

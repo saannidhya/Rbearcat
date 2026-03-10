@@ -13,8 +13,8 @@ bcat_cor_table(
   p_threshold = c(0.01, 0.05, 0.1),
   caption = NULL,
   font_size = 12,
-  header_bg_color = palette_UC[["Vivid red"]],
-  header_txt_color = "white",
+  header_bg_color = palette_UC[["UC Red"]],
+  header_txt_color = palette_UC[["White"]],
   striped = TRUE,
   doc_type = NULL,
   ...
@@ -67,6 +67,6 @@ Other tables:
 \code{\link{bcat_sum_table}()}
 }
 \author{
-Saani Rawat
+Saannidhya Rawat
 }
 \concept{tables}

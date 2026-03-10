@@ -1,6 +1,6 @@
 ---
 title: "UC Beamer Template"
-author: "Saani Rawat"
+author: "Saannidhya Rawat"
 date: "`r format(Sys.Date(), '%B %e, %Y')`"
 output:
   Rbearcat::bcat_beamer: default
@@ -36,7 +36,7 @@ library(flextable)
 # set default Rmd options
 Rbearcat::bcat_setup_rmd()
 
-# set default CTMD geoms
+# set default UC geoms
 Rbearcat::set_UC_geoms()
 
 # output type

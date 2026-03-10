@@ -11,7 +11,7 @@
 #' @param css relative path to a css formatting document.
 #' If \code{NULL} (default), function will use the style.css file included with the package.
 #'
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @export
 #'
 UC_html_document <- function(number_sections = FALSE,
@@ -28,7 +28,7 @@ UC_html_document <- function(number_sections = FALSE,
   bookdown::html_document2(
     css = css,
     highlight = "tango",
-    theme = "lumen",
+    theme = "default",
     number_sections = number_sections,
     toc = toc,
     toc_depth = toc_depth,
@@ -54,7 +54,7 @@ UC_html_document <- function(number_sections = FALSE,
 #' @param in_header relative path to a tex formatting document included in the preamble.
 #' If \code{NULL} (default), function will use the preamble.tex file included with the package.
 #'
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @export
 #'
 UC_pdf_document <- function(number_sections = FALSE,
@@ -74,7 +74,6 @@ UC_pdf_document <- function(number_sections = FALSE,
     highlight = "tango",
     latex_engine = "xelatex",
     citation_package = "natbib",
-    theme = "lumen",
     number_sections = number_sections,
     toc = toc,
     toc_depth = toc_depth,
@@ -96,7 +95,7 @@ UC_pdf_document <- function(number_sections = FALSE,
 #' See \code{\link[bookdown]{word_document2}}
 #' and \code{\link[rmarkdown]{word_document}} for all available options.
 #'
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @export
 #'
 #'

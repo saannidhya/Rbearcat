@@ -11,13 +11,13 @@
 #' @param caption Character. Table caption.
 #' @param footer Character. Table footnote.
 #' @param font_size Numeric. Font size. Default is 12.
-#' @param header_bg_color Background color for header. Default is UC Vivid Red.
+#' @param header_bg_color Background color for header. Default is UC Red.
 #' @param header_txt_color Text color for header. Default is white.
 #' @param striped Logical. Zebra striping? Default is TRUE.
 #' @param doc_type Character. Force output format. Auto-detected if NULL.
 #' @param ... Additional arguments passed to table formatting.
 #' @return A formatted table object.
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family tables
 #' @export
 #'
@@ -32,8 +32,8 @@ bcat_sum_table <- function(df,
                            caption = NULL,
                            footer = NULL,
                            font_size = 12,
-                           header_bg_color = palette_UC[["Vivid red"]],
-                           header_txt_color = "white",
+                           header_bg_color = palette_UC[["UC Red"]],
+                           header_txt_color = palette_UC[["White"]],
                            striped = TRUE,
                            doc_type = NULL,
                            ...) {

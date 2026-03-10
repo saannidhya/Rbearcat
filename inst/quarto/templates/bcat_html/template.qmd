@@ -4,7 +4,7 @@ author: "Author"
 date: today
 format:
   html:
-    theme: lumen
+    theme: none
     css: _extensions/bcat/style.css
     toc: true
     toc-depth: 2

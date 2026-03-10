@@ -1,40 +1,29 @@
-/* header styles */
+:root {
+  --uc-red: #E00122;
+  --uc-dark-red: #B8011C;
+  --uc-bearcats-black: #333333;
+  --uc-grey: #F3F3F3;
+  --uc-body-font: "Open Sans", Arial, sans-serif;
+  --uc-display-font: "Jost", Arial, sans-serif;
+  --uc-mono-font: "JetBrains Mono", "Fira Code", "Courier New", monospace;
+}
 
 body {
-  font-family: 'Graphik Regular', Arial;
-  color: #777877;
+  font-family: var(--uc-body-font);
+  color: var(--uc-bearcats-black);
 }
 
-h1 {
-  font-family: 'Graphik Light', Arial;
-  color: #000000;
-  font-weight: 300;
-}
-
-h2 {
-  font-family: 'Graphik Light', Arial;
-  color: #000000;
-}
-
-h3 {
-  font-family: 'Graphik Regular', Arial;
-  text-transform: uppercase;
-  color: #000000;
-}
-
-h4, h5, h6 {
-  font-family: 'Graphik Medium', Arial;
-  font-weight: 400;
-  color: #000000;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--uc-display-font);
+  font-weight: 700;
 }
 
 .remark-code,
-.remark-inline-code{
-  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
-}
-
-@media print {
-  body {
-    font-family: 'Sen', sans-serif;
-    font-weight: 400;
+.remark-inline-code {
+  font-family: var(--uc-mono-font);
 }

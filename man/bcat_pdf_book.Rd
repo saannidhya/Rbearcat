@@ -2,7 +2,7 @@
 % Please edit documentation in R/bcat_book.R
 \name{bcat_pdf_book}
 \alias{bcat_pdf_book}
-\title{Rctmd PDF Book}
+\title{Rbearcat PDF Book}
 \usage{
 bcat_pdf_book(in_header = NULL, before_body = NULL, toc_depth = 4, ...)
 }
@@ -21,5 +21,5 @@ If \code{NULL} (default), function will use the before_body.tex file included wi
 An R Markdown output format for the PDF books.
 }
 \author{
-David A. Diaz
+Saannidhya Rawat
 }

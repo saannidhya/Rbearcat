@@ -6,7 +6,7 @@
 #' @param df input data
 #' @param id_col ID column used identify observations
 #'
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family utilities
 #'
 #' @export

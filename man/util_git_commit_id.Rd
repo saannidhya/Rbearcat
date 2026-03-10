@@ -13,5 +13,5 @@ util_git_commit_id(path = ".")
 Get git commit ID
 }
 \author{
-David A. Diaz
+Saannidhya Rawat
 }

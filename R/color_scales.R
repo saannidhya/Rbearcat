@@ -47,14 +47,7 @@ scale_OkabeIto <- function(aesthetics, use_black = FALSE, order = 1:8, darken = 
     values[ai] <- scales::alpha(values[ai], alpha[ai])
   }
 
-  pal <- function(n) {
-    if (n > length(values)) {
-      warning("Insufficient values in manual scale. ", n, " needed but only ",
-              length(values), " provided.", call. = FALSE)
-    }
-    values
-  }
-  ggplot2::discrete_scale(aesthetics, "manual", pal, ...)
+  ggplot2::scale_discrete_manual(aesthetics = aesthetics, values = values, ...)
 }
 
 #' @rdname scale_OkabeIto
@@ -93,6 +86,72 @@ scale_fill_OkabeIto <- function(aesthetics = "fill", ...) {
 #' @usage NULL
 scale_fill_OkabeIto_light <- function(aesthetics = "fill", ...) {
   scale_OkabeIto(aesthetics, darken = -0.50, ...)
+}
+
+#' UC color scale
+#'
+#' Apply the official University of Cincinnati expanded palette to ggplot
+#' graphics. The default ordering prioritizes the primary UC colors, followed
+#' by expanded brand accents intended for data visualization.
+#' @param order Numeric vector listing the order in which the colors should be used.
+#' @param darken Relative amount by which the scale should be darkened (for positive values) or lightened (for negative
+#'   values).
+#' @param alpha Alpha transparency level of the color. Default is no transparency.
+#' @param ... common discrete scale parameters: \code{name}, \code{breaks}, \code{labels},
+#' \code{na.value}, \code{limits}, \code{guide}, and \code{aesthetics}. see \code{ggplot2::discrete_scale} for more details.
+#' @examples
+#' library(ggplot2)
+#' ggplot(iris, aes(Sepal.Length, Sepal.Width, color = Species)) +
+#'   geom_point() + scale_color_UC()
+#' ggplot(iris, aes(Sepal.Length, fill = Species)) +
+#'   geom_density(alpha = 0.7) + scale_fill_UC()
+#'
+#' @family palettes
+#' @export
+#' @usage NULL
+scale_UC <- function(aesthetics, order = 1:7, darken = 0, alpha = NA, ...) {
+
+  values <- as.vector(.uc_plot_palette()[order])
+
+  n <- length(values)
+  darken <- rep_len(darken, n)
+  alpha <- rep_len(alpha, n)
+
+  di <- darken > 0
+  if (sum(di) > 0) {
+    values[di] <- colorspace::darken(values[di], amount = darken[di])
+  }
+
+  li <- darken < 0
+  if (sum(li) > 0) {
+    values[li] <- colorspace::lighten(values[li], amount = -1 * darken[li])
+  }
+
+  ai <- !is.na(alpha)
+  if (sum(ai) > 0) {
+    values[ai] <- scales::alpha(values[ai], alpha[ai])
+  }
+
+  ggplot2::scale_discrete_manual(aesthetics = aesthetics, values = values, ...)
+}
+
+#' @rdname scale_UC
+#' @export
+#' @usage NULL
+scale_colour_UC <- function(aesthetics = "colour", ...) {
+  scale_UC(aesthetics, ...)
+}
+
+#' @rdname scale_UC
+#' @export
+#' @usage NULL
+scale_color_UC <- scale_colour_UC
+
+#' @rdname scale_UC
+#' @export
+#' @usage NULL
+scale_fill_UC <- function(aesthetics = "fill", ...) {
+  scale_UC(aesthetics, ...)
 }
 
 #' Truist color scale
@@ -137,14 +196,7 @@ scale_truist <- function(aesthetics, order = 1:6, darken = 0, alpha = NA, ...) {
     values[ai] <- scales::alpha(values[ai], alpha[ai])
   }
 
-  pal <- function(n) {
-    if (n > length(values)) {
-      warning("Insufficient values in manual scale. ", n, " needed but only ",
-              length(values), " provided.", call. = FALSE)
-    }
-    values
-  }
-  ggplot2::discrete_scale(aesthetics, "manual", pal, ...)
+  ggplot2::scale_discrete_manual(aesthetics = aesthetics, values = values, ...)
 }
 
 #' @rdname scale_truist
@@ -166,4 +218,3 @@ scale_color_truist <- scale_colour_truist
 scale_fill_truist <- function(aesthetics = "fill", ...) {
   scale_truist(aesthetics, ...)
 }
-

@@ -26,7 +26,7 @@
 #' @param x_highlight_max Date(s) at which to end highlight region(s).
 #' @param y_refline Horizontal reference line(s).
 #' @return A ggplot or patchwork object.
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family plots
 #' @export
 #'
@@ -53,7 +53,7 @@ bcat_plt_ts <- function(df,
                         legend_hide = FALSE,
                         x_scale = NULL,
                         y_scale = NULL,
-                        color_scale = scale_colour_OkabeIto(),
+                        color_scale = scale_colour_UC(),
                         layer_points = FALSE,
                         x_highlight_min = NULL,
                         x_highlight_max = NULL,
@@ -71,7 +71,7 @@ bcat_plt_ts <- function(df,
     p <- p + ggplot2::geom_rect(
       data = recession_bars,
       ggplot2::aes(xmin = start, xmax = end, ymin = -Inf, ymax = Inf),
-      fill = palette_OkabeIto_light[["dark gray"]],
+      fill = .uc_ribbon_fill(0.55),
       alpha = 0.4, inherit.aes = FALSE
     )
   }
@@ -81,7 +81,7 @@ bcat_plt_ts <- function(df,
     p <- p + ggplot2::annotate("rect",
                                xmin = x_highlight_min, xmax = x_highlight_max,
                                ymin = -Inf, ymax = Inf,
-                               alpha = 0.40, fill = palette_OkabeIto_light[8])
+                               alpha = 0.40, fill = .uc_highlight_fill())
   }
 
   p <- p + ggplot2::geom_line()
@@ -119,7 +119,7 @@ bcat_plt_ts <- function(df,
 
   .make_panel <- function(data, val_col, panel_title) {
     ggplot2::ggplot(data, ggplot2::aes(x = .data[["date"]], y = .data[[val_col]])) +
-      ggplot2::geom_line(color = palette_OkabeIto[["orange"]]) +
+      ggplot2::geom_line(color = .uc_color("UC Red")) +
       ggplot2::labs(x = NULL, y = panel_title) +
       theme_UC_hgrid()
   }
@@ -147,20 +147,20 @@ bcat_plt_ts <- function(df,
   ci <- stats::qnorm(0.975) / sqrt(length(y_vals))
 
   p_acf <- ggplot2::ggplot(acf_df, ggplot2::aes(x = lag, y = acf)) +
-    ggplot2::geom_hline(yintercept = 0, color = "gray40") +
+    ggplot2::geom_hline(yintercept = 0, color = .uc_reference_color()) +
     ggplot2::geom_hline(yintercept = c(-ci, ci), linetype = "dashed",
-                        color = palette_UC[["Vivid red"]]) +
+                        color = .uc_color("UC Red")) +
     ggplot2::geom_segment(ggplot2::aes(xend = lag, yend = 0),
-                          color = palette_OkabeIto[["sky blue"]], linewidth = 0.8) +
+                          color = .uc_color("Bearcats Black"), linewidth = 0.8) +
     ggplot2::labs(x = "Lag", y = "ACF", title = "Autocorrelation") +
     theme_UC_hgrid()
 
   p_pacf <- ggplot2::ggplot(pacf_df, ggplot2::aes(x = lag, y = pacf)) +
-    ggplot2::geom_hline(yintercept = 0, color = "gray40") +
+    ggplot2::geom_hline(yintercept = 0, color = .uc_reference_color()) +
     ggplot2::geom_hline(yintercept = c(-ci, ci), linetype = "dashed",
-                        color = palette_UC[["Vivid red"]]) +
+                        color = .uc_color("UC Red")) +
     ggplot2::geom_segment(ggplot2::aes(xend = lag, yend = 0),
-                          color = palette_OkabeIto[["sky blue"]], linewidth = 0.8) +
+                          color = .uc_color("Bearcats Black"), linewidth = 0.8) +
     ggplot2::labs(x = "Lag", y = "PACF", title = "Partial Autocorrelation") +
     theme_UC_hgrid()
 

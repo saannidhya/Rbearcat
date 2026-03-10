@@ -43,7 +43,7 @@
 #' @param y_error_min Variable to use as minimum values for error bars around y at each value of x
 #' @param y_error_max Variable to use as maximum values for error bars around y at each value of x
 #' @param y_error_width Width of error bars
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family plots
 #' @export
 #'
@@ -103,8 +103,8 @@ bcat_plt_point <- function(df,
                            legend_hide = FALSE,
                            x_scale = NULL,
                            y_scale = NULL,
-                           color_scale = Rbearcat::scale_colour_OkabeIto(),
-                           fill_scale = Rbearcat::scale_fill_OkabeIto(),
+                           color_scale = Rbearcat::scale_colour_UC(),
+                           fill_scale = Rbearcat::scale_fill_UC(),
                            facet_scale = c("fixed", "free_y", "free_x", "free"),
                            alpha = 0.60,
                            nrow = NULL,
@@ -235,7 +235,7 @@ bcat_plt_point <- function(df,
                                ymin = y_highlight_min,
                                ymax = y_highlight_max,
                                alpha = 0.40,
-                               fill = palette_OkabeIto_light[8]
+                               fill = .uc_highlight_fill()
     )
 
   }
@@ -252,7 +252,7 @@ bcat_plt_point <- function(df,
                                ymin = -Inf,
                                ymax = Inf,
                                alpha = 0.40,
-                               fill = palette_OkabeIto_light[8]
+                               fill = .uc_highlight_fill()
     )
 
   }
@@ -269,7 +269,7 @@ bcat_plt_point <- function(df,
                                xmin = -Inf,
                                xmax = Inf,
                                alpha = 0.40,
-                               fill = palette_OkabeIto_light[8]
+                               fill = .uc_highlight_fill()
     )
 
   }

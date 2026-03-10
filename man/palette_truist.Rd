@@ -19,6 +19,7 @@ Other palettes:
 \code{\link{palette_OkabeIto}},
 \code{\link{palette_UC}},
 \code{\link{scale_OkabeIto}()},
+\code{\link{scale_UC}()},
 \code{\link{scale_truist}()}
 }
 \concept{palettes}

@@ -8,7 +8,7 @@
 #' @param intercept Logical. Include intercept? Default is FALSE.
 #' @param coef_rename Named character vector to rename coefficients.
 #'   If NULL (default), auto-cleans names to Title Case.
-#' @param highlight Character vector of term names to highlight in UC Vivid Red.
+#' @param highlight Character vector of term names to highlight in UC Red.
 #' @param dodge_width Numeric. Dodge width for multi-model comparison. Default is 0.4.
 #' @param x_lab Label for x-axis (coefficient values).
 #' @param y_lab Label for y-axis (term names).
@@ -20,7 +20,7 @@
 #' @param legend_hide Logical. Hide legend?
 #' @param color_scale \code{scale_color_} function.
 #' @return A ggplot object.
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family plots
 #' @export
 #'
@@ -47,7 +47,7 @@ bcat_plt_coef <- function(models,
                           legend_lab = "Model",
                           legend_position = "bottom",
                           legend_hide = FALSE,
-                          color_scale = scale_colour_OkabeIto()) {
+                          color_scale = scale_colour_UC()) {
 
   # Wrap single model
   single_model <- FALSE
@@ -98,7 +98,7 @@ bcat_plt_coef <- function(models,
 
   p <- p +
     ggplot2::geom_vline(xintercept = 0, linetype = "dashed",
-                        color = palette_UC[["dark gray"]], linewidth = 0.5) +
+                        color = .uc_reference_color(), linewidth = 0.5) +
     ggplot2::geom_pointrange(position = pos, linewidth = 0.6, size = 0.4)
 
   if (multi_model) p <- p + color_scale
@@ -111,7 +111,7 @@ bcat_plt_coef <- function(models,
         data = hl_df,
         ggplot2::aes(x = estimate, y = stats::reorder(term, estimate),
                      xmin = conf.low, xmax = conf.high),
-        color = palette_UC[["Vivid red"]],
+        color = .uc_color("UC Red"),
         position = pos, linewidth = 0.8, size = 0.5,
         inherit.aes = FALSE
       )

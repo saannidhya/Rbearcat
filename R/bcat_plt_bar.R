@@ -36,7 +36,7 @@
 #' @param order Set to \code{TRUE} to arrange bars by frequency (if \code{stat = "freq"}), values of \code{y}
 #' (if \code{stat = "identity"}), or by other provided \code{stat}.
 #' Use if levels of \code{x} do not have a natural ordering.
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family plots
 #' @export
 #' @examples
@@ -113,7 +113,7 @@ bcat_plt_bar <- function(df,
                          legend_hide = FALSE,
                          x_scale = NULL,
                          y_scale = NULL,
-                         fill_scale = Rbearcat::scale_fill_OkabeIto(),
+                         fill_scale = Rbearcat::scale_fill_UC(),
                          facet_scale = c("fixed", "free_y", "free_x", "free"),
                          nrow = NULL,
                          ncol = NULL,

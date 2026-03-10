@@ -6,7 +6,7 @@
 #' @param path Character. Directory to copy the template into. Default is current working directory.
 #' @param overwrite Logical. Overwrite existing files? Default is FALSE.
 #' @return Invisible path to the created template file.
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family utilities
 #' @export
 #'

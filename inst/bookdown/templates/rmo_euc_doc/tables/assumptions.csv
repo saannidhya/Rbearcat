@@ -1,3 +1,0 @@
-Tool Component,Assumption,Rationale
-Input,Constant GDP Growth,Constant GDP growth keeps the forecast stable over the time horizon
-Methodology,Change in day-over-day Widget Sales are below 10%,"If daily Widget sales change by more than 10% per day, the calculator produces an error"

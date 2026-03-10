@@ -1,9 +1,0 @@
-Deliverable,Description,Status
-Diagnostics,Diagnostic testing results and key statistical metrics communicating quality of model fit for different types of models embedded in the DF-R model and documentation,Complete
-Backtesting results,Training and validation sample model fit evaluation and recent 9Q and stress 9Q results for different components of the DF-R model,Complete
-Loss forecasts,Loss forecasts for three to five years based on latest economic scenarios,Complete
-Nonaccrual forecasts,Nonaccrual balance forecasts for three years based on latest economic scenarios,Complete
-Documentation,Comprehensive model documentation,Complete
-Production code,DF-R Bottom-up Credit model code (forecasting process),Complete
-90+ DPD rate forecasts,90+ day past due rate forecasts based on latest economic scenarios,Complete
-LGL forecasts,Loss given loss forecasts based on latest economic scenarios,Complete

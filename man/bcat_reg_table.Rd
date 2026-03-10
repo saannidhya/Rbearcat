@@ -13,8 +13,8 @@ bcat_reg_table(
   caption = NULL,
   footer = NULL,
   font_size = 12,
-  header_bg_color = palette_UC[["Vivid red"]],
-  header_txt_color = "white",
+  header_bg_color = palette_UC[["UC Red"]],
+  header_txt_color = palette_UC[["White"]],
   striped = TRUE,
   doc_type = NULL,
   ...
@@ -44,7 +44,7 @@ Default: \code{c("nobs", "r.squared", "adj.r.squared", "statistic")}.}
 
 \item{font_size}{Numeric. Font size. Default is 12.}
 
-\item{header_bg_color}{Background color for header. Default is UC Vivid Red.}
+\item{header_bg_color}{Background color for header. Default is UC Red.}
 
 \item{header_txt_color}{Text color for header. Default is white.}
 
@@ -78,6 +78,6 @@ Other tables:
 \code{\link{bcat_sum_table}()}
 }
 \author{
-Saani Rawat
+Saannidhya Rawat
 }
 \concept{tables}

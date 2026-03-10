@@ -7,7 +7,7 @@
 #' @param caption Character. Table caption.
 #' @param footer Character. Table footnote.
 #' @param header Character. Spanning header text above all columns.
-#' @param header_bg_color Background fill color for header. Default is UC Vivid Red.
+#' @param header_bg_color Background fill color for header. Default is UC Red.
 #' @param header_txt_color Text color for header. Default is white.
 #' @param align Character vector of column alignments: 'l' (left), 'c' (center), 'r' (right).
 #' @param font_size Numeric. Font size for table. Default is 12.
@@ -20,7 +20,7 @@
 #' @param doc_type Manually set document type. Auto-detected if not specified.
 #' @param ... Additional arguments passed to \code{knitr::kable}.
 #' @return A formatted table object (kableExtra for HTML/PDF, flextable for Word/PPTX).
-#' @author Saani Rawat
+#' @author Saannidhya Rawat
 #' @family tables
 #' @export
 #'
@@ -31,8 +31,8 @@ bcat_fmt_style_table <- function(df,
                                  caption = NULL,
                                  footer = NULL,
                                  header = NULL,
-                                 header_bg_color = palette_UC[["Vivid red"]],
-                                 header_txt_color = "white",
+                                 header_bg_color = palette_UC[["UC Red"]],
+                                 header_txt_color = palette_UC[["White"]],
                                  align,
                                  font_size = 12,
                                  striped = TRUE,
@@ -62,11 +62,12 @@ bcat_fmt_style_table <- function(df,
                       align, font_size, striped, full_width, ...)
   } else if (doc_type %in% c("pdf") || knitr::is_latex_output()) {
     .style_table_latex(df, caption, footer, myHeader, col_names,
+                       header_bg_color, header_txt_color,
                        align, font_size, striped, scale_down,
                        longtable, threeparttable, ...)
   } else if (doc_type %in% c("docx", "pptx")) {
     .style_table_word(df, header_bg_color, header_txt_color,
-                      font_size, striped)
+                      font_size, striped, caption, footer)
   }
 }
 
@@ -106,6 +107,7 @@ bcat_fmt_style_table <- function(df,
 
 #' @noRd
 .style_table_latex <- function(df, caption, footer, myHeader, col_names,
+                                header_bg_color, header_txt_color,
                                 align, font_size, striped, scale_down,
                                 longtable, threeparttable, ...) {
   latex_opts <- c("HOLD_position", "repeat_header")
@@ -117,8 +119,14 @@ bcat_fmt_style_table <- function(df,
                        col.names = col_names, ...) %>%
     kableExtra::kable_styling(latex_options = latex_opts, font_size = font_size)
 
-  if (!is.null(myHeader)) {
-    tbl <- kableExtra::add_header_above(tbl, header = myHeader)
+  if (!is.null(col_names) && is.null(myHeader)) {
+    tbl <- kableExtra::row_spec(tbl, 0, bold = TRUE,
+                                background = header_bg_color,
+                                color = header_txt_color)
+  } else if (!is.null(myHeader)) {
+    tbl <- kableExtra::add_header_above(tbl, header = myHeader,
+                                        background = header_bg_color,
+                                        color = header_txt_color)
   }
 
   if (!is.null(footer)) {
@@ -131,24 +139,34 @@ bcat_fmt_style_table <- function(df,
 
 #' @noRd
 .style_table_word <- function(df, header_bg_color, header_txt_color,
-                               font_size, striped) {
+                               font_size, striped, caption, footer) {
   tbl <- flextable::flextable(df) %>%
     flextable::color(color = header_txt_color, part = "header") %>%
     flextable::bg(bg = header_bg_color, part = "header") %>%
-    flextable::font(fontname = "Times New Roman") %>%
+    flextable::font(fontname = .uc_font_family("sans")) %>%
     flextable::fontsize(size = font_size) %>%
     flextable::bold(part = "header") %>%
+    flextable::align(align = "center", part = "header") %>%
     flextable::border_remove() %>%
     flextable::hline_top(part = "header") %>%
     flextable::hline(part = "all",
-                     border = officer::fp_border(color = "#d9d9d9")) %>%
+                     border = officer::fp_border(color = .uc_border_color())) %>%
     flextable::autofit()
 
   if (striped) {
     tbl <- flextable::theme_zebra(tbl,
                                   odd_header = header_bg_color,
-                                  odd_body = "#F2F2F2",
-                                  even_header = header_bg_color)
+                                  even_header = header_bg_color,
+                                  odd_body = .uc_table_stripe(),
+                                  even_body = .uc_color("White"))
+  }
+
+  if (!is.null(caption)) {
+    tbl <- flextable::set_caption(tbl, caption = caption)
+  }
+
+  if (!is.null(footer)) {
+    tbl <- flextable::add_footer_lines(tbl, values = footer)
   }
 
   tbl
