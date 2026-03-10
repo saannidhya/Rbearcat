@@ -1,0 +1,26 @@
+---
+title: "Title"
+author: "Author"
+date: today
+format:
+  html:
+    theme: lumen
+    css: _extensions/bcat/style.css
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    highlight-style: tango
+    smooth-scroll: true
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(Rbearcat)
+bcat_setup_rmd()
+set_UC_geoms()
+```
+
+## Section 1
+
+Your content here.

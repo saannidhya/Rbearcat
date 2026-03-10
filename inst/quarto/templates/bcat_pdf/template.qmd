@@ -1,0 +1,23 @@
+---
+title: "Title"
+author: "Author"
+date: today
+format:
+  pdf:
+    include-in-header: _extensions/bcat/preamble.tex
+    latex-engine: xelatex
+    highlight-style: tango
+    number-sections: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(Rbearcat)
+bcat_setup_rmd()
+set_UC_geoms()
+```
+
+## Section 1
+
+Your content here.

@@ -1,0 +1,23 @@
+---
+title: "Presentation Title"
+author: "Author"
+date: today
+format:
+  revealjs:
+    theme: [default, _extensions/bcat/theme.scss]
+    slide-number: true
+    transition: fade
+    highlight-style: tango
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(Rbearcat)
+bcat_setup_rmd()
+set_UC_geoms()
+```
+
+## Slide 1
+
+Your content here.
